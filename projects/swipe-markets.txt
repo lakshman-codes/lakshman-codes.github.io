@@ -6,6 +6,6 @@
 <tag>firebase</tag>
 <status>web app</status>
 <year>2026</year>
-<featured>true</featured>
+<featured>false</featured>
 <link>github | https://github.com/LaxExe/SwipeMarkets</link>
 <link>live | https://swipe-markets.vercel.app</link>
