@@ -273,6 +273,7 @@
       </div>
     </div>
 
+    <div id="vanta-birds" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></div>
     <canvas id="draw-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:15;"></canvas>
     <canvas id="trail-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:20;"></canvas>
     <div id="cursor"></div>
@@ -1536,6 +1537,42 @@
             requestAnimationFrame(draw);
           }
           requestAnimationFrame(draw);
+        }
+      })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.birds.min.js"></script>
+    <script>
+      (() => {
+        const el = document.getElementById("vanta-birds");
+        if (!el || typeof window.VANTA === "undefined" || !window.VANTA.BIRDS) return;
+        try {
+          const vantaEffect = window.VANTA.BIRDS({
+            el,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.0,
+            minWidth: 200.0,
+            scale: 1.0,
+            scaleMobile: 1.0,
+            backgroundColor: 0xffffff,
+            backgroundAlpha: 0.0,
+            color1: 0x1a1a1a,
+            color2: 0x1a1a1a,
+            birdSize: 3,
+            wingSpan: 10,
+            separation: 40,
+            alignment: 40,
+            cohesion: 40,
+            quantity: 1,
+            speedLimit: 4,
+          });
+          window.addEventListener("beforeunload", () => {
+            if (vantaEffect && typeof vantaEffect.destroy === "function") vantaEffect.destroy();
+          });
+        } catch (err) {
+          console.warn("Vanta birds could not initialize:", err);
         }
       })();
     </script>
