@@ -1,0 +1,10 @@
+<main>studystreak tracker</main>
+<text>Voice-powered study and activity logger with a GitHub-style 52-week contribution wall, custom activity filters, and streak counters. Speak what you worked on to auto-extract duration, date, and category, backed by Next.js, Firebase Auth, and Cloud Firestore.</text>
+<tag>next.js</tag>
+<tag>typescript</tag>
+<tag>firebase</tag>
+<tag>voice</tag>
+<status>web app</status>
+<year>2026</year>
+<featured>false</featured>
+<link>github | https://github.com/LaxExe/StudyStreakTracker</link>

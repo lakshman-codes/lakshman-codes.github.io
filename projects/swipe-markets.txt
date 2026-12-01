@@ -1,0 +1,11 @@
+<main>swipe markets</main>
+<text>Mobile-first, read-only prediction market discovery and news platform built with Next.js 15, Polymarket APIs, GDELT news matching, Cloud Firestore, and Vercel Schedules. Turns live odds, probability charts, and matched headlines into a personalized vertical swipe feed.</text>
+<tag>next.js</tag>
+<tag>typescript</tag>
+<tag>polymarket</tag>
+<tag>firebase</tag>
+<status>web app</status>
+<year>2026</year>
+<featured>true</featured>
+<link>github | https://github.com/LaxExe/SwipeMarkets</link>
+<link>live | https://swipe-markets.vercel.app</link>
