@@ -1,8 +1,8 @@
 watonomous.txt
 ally-solutions.txt
-servicedeck.txt
-terryfoxmd.txt
 slss-engineering.txt
+servicedeck.txt
 peel-skills.txt
 kumon.txt
-bss.txt
+# terryfoxmd.txt
+# bss.txt
