@@ -1,0 +1,9 @@
+<title>Quiet Hours</title>
+<artist>Minimal Keys</artist>
+<album>After Midnight</album>
+<mood>minimal · 68 bpm</mood>
+<duration>03:32</duration>
+<note>Sparse, meditative chords to wind down after closing the last terminal tab.</note>
+<bpm>68</bpm>
+<preset>4</preset>
+<audio></audio>

@@ -4,6 +4,7 @@
 # about
 # experience
 # projects
+# music
 # contact
 disable-hero-carousel
 

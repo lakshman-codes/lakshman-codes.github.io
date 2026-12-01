@@ -1,0 +1,9 @@
+<title>Midnight Compile</title>
+<artist>Late Night Tape</artist>
+<album>Systems & Coffee</album>
+<mood>lo-fi · 84 bpm</mood>
+<duration>02:48</duration>
+<note>Warm electric piano chords for 2am debugging and shipping clean builds.</note>
+<bpm>84</bpm>
+<preset>0</preset>
+<audio></audio>
