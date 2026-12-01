@@ -7,6 +7,7 @@
 <status>shipped</status>
 <year>2026</year>
 <featured>true</featured>
+<spotlight>true</spotlight>
 <image>projects/assets/inline.png</image>
 <link>github | https://github.com/LaxExe/Inline-MacOS-Win32Build</link>
 <link>website | https://laxexe.github.io/Inline-MacOS-Win32Build/</link>
