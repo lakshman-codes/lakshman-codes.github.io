@@ -875,8 +875,8 @@
           <span class="ipod-battery" aria-hidden="true"><span></span></span>
         </div>
         <div class="ipod-now">
-          <div class="ipod-title" id="ipod-title">Morning Dew</div>
-          <div class="ipod-artist" id="ipod-artist">Cedar &amp; Moss</div>
+          <div class="ipod-title" id="ipod-title">Above the Clouds</div>
+          <div class="ipod-artist" id="ipod-artist">Alpine Ridge</div>
         </div>
         <div class="ipod-progress" id="ipod-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="ipod-progress-fill" id="ipod-progress-fill"></div>
@@ -1782,38 +1782,38 @@
           if (!ipod || !wheel) return;
 
           const TRACKS = [
-            { title: "Morning Dew", artist: "Cedar & Moss", bpm: 118, dur: 184, preset: 0 },
-            { title: "Pine Trail", artist: "Forest Tape", bpm: 120, dur: 192, preset: 1 },
-            { title: "River Stones", artist: "Still Water", bpm: 116, dur: 178, preset: 2 },
-            { title: "Sunlit Canopy", artist: "Meadow Echo", bpm: 122, dur: 188, preset: 3 },
-            { title: "Evening Cricket", artist: "Dusk Meadow", bpm: 114, dur: 204, preset: 4 },
+            { title: "Above the Clouds", artist: "Alpine Ridge", bpm: 118, dur: 196, preset: 0 },
+            { title: "First Light Peak", artist: "Timberline", bpm: 120, dur: 204, preset: 1 },
+            { title: "Glacier Wind", artist: "High Pass", bpm: 116, dur: 188, preset: 2 },
+            { title: "Summit Horizon", artist: "Cloudline", bpm: 122, dur: 210, preset: 3 },
+            { title: "Snowline Echo", artist: "North Face", bpm: 114, dur: 198, preset: 4 },
           ];
-          /* Peaceful, organic nature-inspired ~120 BPM 8th-note pentatonic & acoustic patterns */
+          /* Soaring open-fifth & suspended mountain summit themes with valley echo */
           const GROOVES = [
-            { /* 0: Morning Dew (C major pentatonic kalimba) */
-              pad:    [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
-              melody: [523.25, 0, 659.25, 587.33, 0, 783.99, 659.25, 0],
-              shaker: [1, 0, 1, 0, 1, 0, 1, 1]
+            { /* 0: Above the Clouds (Cmaj9 -> Gsus4 -> Am9 -> Fmaj7) */
+              pad:    [[130.81, 196.00, 293.66, 329.63], [196.00, 261.63, 293.66, 392.00], [110.00, 164.81, 246.94, 329.63], [174.61, 261.63, 329.63, 392.00]],
+              melody: [523.25, 0, 587.33, 0, 659.25, 783.99, 0, 587.33],
+              windFreq: 780
             },
-            { /* 1: Pine Trail (G major warm marimba) */
-              pad:    [[196.00, 246.94, 293.66], [164.81, 196.00, 246.94], [261.63, 329.63, 392.00], [293.66, 369.99, 440.00]],
-              melody: [392.00, 493.88, 0, 587.33, 659.25, 0, 587.33, 493.88],
-              shaker: [1, 0, 0, 1, 1, 0, 1, 0]
+            { /* 1: First Light Peak (Dsus2 -> Aadd9 -> Bm7 -> Gmaj9) */
+              pad:    [[146.83, 220.00, 329.63, 369.99], [110.00, 164.81, 246.94, 277.18], [123.47, 185.00, 293.66, 369.99], [196.00, 293.66, 369.99, 440.00]],
+              melody: [587.33, 0, 659.25, 739.99, 0, 880.00, 739.99, 0],
+              windFreq: 860
             },
-            { /* 2: River Stones (D major tranquil water harp) */
-              pad:    [[293.66, 369.99, 440.00], [246.94, 293.66, 369.99], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63]],
-              melody: [587.33, 0, 739.99, 0, 880.00, 739.99, 659.25, 0],
-              shaker: [0, 0, 1, 0, 0, 0, 1, 0]
+            { /* 2: Glacier Wind (Em9 -> Cmaj7 -> Gsus2 -> Dsus4) */
+              pad:    [[164.81, 246.94, 369.99, 392.00], [130.81, 196.00, 246.94, 329.63], [196.00, 220.00, 293.66, 392.00], [146.83, 220.00, 293.66, 392.00]],
+              melody: [659.25, 0, 739.99, 0, 783.99, 0, 987.77, 739.99],
+              windFreq: 1050
             },
-            { /* 3: Sunlit Canopy (F major leafy bell pluck) */
-              pad:    [[174.61, 220.00, 261.63], [293.66, 349.23, 440.00], [233.08, 293.66, 349.23], [261.63, 329.63, 392.00]],
-              melody: [698.46, 0, 659.25, 523.25, 587.33, 0, 783.99, 698.46],
-              shaker: [1, 0, 1, 0, 1, 1, 0, 1]
+            { /* 3: Summit Horizon (Fmaj9 -> Csus2 -> Dm9 -> Bbmaj7) */
+              pad:    [[174.61, 261.63, 329.63, 392.00], [130.81, 196.00, 293.66, 392.00], [146.83, 220.00, 329.63, 349.23], [116.54, 174.61, 261.63, 293.66]],
+              melody: [698.46, 0, 783.99, 880.00, 0, 1046.5, 880.00, 783.99],
+              windFreq: 820
             },
-            { /* 4: Evening Cricket (Eb major twilight Rhodes) */
-              pad:    [[311.13, 392.00, 466.16], [261.63, 311.13, 392.00], [207.65, 261.63, 311.13], [233.08, 293.66, 349.23]],
-              melody: [622.25, 0, 587.33, 0, 466.16, 523.25, 622.25, 0],
-              shaker: [0, 1, 0, 0, 0, 1, 0, 0]
+            { /* 4: Snowline Echo (Gsus2 -> Dadd9 -> Em9 -> Cadd9) */
+              pad:    [[196.00, 220.00, 293.66, 392.00], [146.83, 220.00, 329.63, 369.99], [164.81, 246.94, 369.99, 392.00], [130.81, 196.00, 293.66, 329.63]],
+              melody: [783.99, 0, 659.25, 0, 587.33, 659.25, 783.99, 0],
+              windFreq: 940
             },
           ];
 
@@ -1831,7 +1831,7 @@
 
           function getNoise(c) {
             if (noiseBuf) return noiseBuf;
-            const buf = c.createBuffer(1, c.sampleRate * 0.25, c.sampleRate);
+            const buf = c.createBuffer(1, c.sampleRate * 0.4, c.sampleRate);
             const data = buf.getChannelData(0);
             for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
             noiseBuf = buf;
@@ -1851,86 +1851,82 @@
             o.start(t); o.stop(t + 0.026);
           }
 
+          function triggerSummitNote(c, freq, startTime, dur, vol) {
+            const o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, startTime);
+            flt.type = "lowpass";
+            flt.frequency.setValueAtTime(1900, startTime);
+            flt.frequency.exponentialRampToValueAtTime(620, startTime + dur);
+            g.gain.setValueAtTime(0.0001, startTime);
+            g.gain.linearRampToValueAtTime(vol, startTime + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+            o.connect(flt); flt.connect(g); g.connect(c.destination);
+            o.start(startTime); o.stop(startTime + dur + 0.05);
+          }
+
           function playStep(track) {
             const c = getCtx();
             if (!c) return;
             const gDef = GROOVES[track.preset % GROOVES.length];
             const barIdx = Math.floor(step / 8) % gDef.pad.length;
-            const pos = step % 8; // gentle 8th-note grid at ~120 BPM
+            const pos = step % 8;
             step++;
             const t = c.currentTime;
             const stepSec = 60 / track.bpm / 2;
             const chord = gDef.pad[barIdx];
 
-            // 1. Warm airy pad + gentle breeze wash on bar downbeat
+            // 1. Wide soaring alpine horn/string pad + sweeping mountain wind on downbeat
             if (pos === 0) {
-              const padDur = stepSec * 7.6;
+              const padDur = stepSec * 8.2;
               chord.forEach((f, i) => {
                 const o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
-                o.type = "sine";
-                o.frequency.setValueAtTime(f * (i === 0 ? 0.5 : 1), t);
+                o.type = i === 0 ? "sine" : "triangle";
+                o.frequency.setValueAtTime(f, t);
                 flt.type = "lowpass";
-                flt.frequency.setValueAtTime(900, t);
+                flt.frequency.setValueAtTime(720, t);
+                flt.frequency.linearRampToValueAtTime(1250, t + padDur * 0.45);
+                flt.frequency.linearRampToValueAtTime(580, t + padDur);
                 g.gain.setValueAtTime(0.0001, t);
-                g.gain.linearRampToValueAtTime(i === 0 ? 0.032 : 0.018, t + 0.35);
+                g.gain.linearRampToValueAtTime(i === 0 ? 0.042 : 0.017, t + 0.55);
                 g.gain.exponentialRampToValueAtTime(0.0001, t + padDur);
                 o.connect(flt); flt.connect(g); g.connect(c.destination);
-                o.start(t); o.stop(t + padDur + 0.06);
+                o.start(t); o.stop(t + padDur + 0.08);
               });
 
-              // Soft rustling leaf / gentle rain breath
-              const ns = c.createBufferSource(), bf = c.createBiquadFilter(), bg = c.createGain();
+              // Sweeping high-altitude mountain wind
+              const ns = c.createBufferSource(), wf = c.createBiquadFilter(), wg = c.createGain();
               ns.buffer = getNoise(c);
               ns.loop = true;
-              bf.type = "bandpass";
-              bf.frequency.setValueAtTime(1100, t);
-              bf.Q.setValueAtTime(0.6, t);
-              bg.gain.setValueAtTime(0.0001, t);
-              bg.gain.linearRampToValueAtTime(0.006, t + 0.4);
-              bg.gain.exponentialRampToValueAtTime(0.0001, t + padDur);
-              ns.connect(bf); bf.connect(bg); bg.connect(c.destination);
+              wf.type = "bandpass";
+              wf.frequency.setValueAtTime(gDef.windFreq * 0.75, t);
+              wf.frequency.linearRampToValueAtTime(gDef.windFreq * 1.25, t + padDur * 0.5);
+              wf.frequency.linearRampToValueAtTime(gDef.windFreq * 0.7, t + padDur);
+              wf.Q.setValueAtTime(2.2, t);
+              wg.gain.setValueAtTime(0.0001, t);
+              wg.gain.linearRampToValueAtTime(0.009, t + padDur * 0.4);
+              wg.gain.exponentialRampToValueAtTime(0.0001, t + padDur);
+              ns.connect(wf); wf.connect(wg); wg.connect(c.destination);
               ns.start(t); ns.stop(t + padDur);
             }
 
-            // 2. Soft organic muffled pulse on beats 1 & 3 (pos 0 and 4)
-            if (pos === 0 || pos === 4) {
+            // 2. Deep cinematic summit timpani/heartbeat pulse on beat 1
+            if (pos === 0) {
               const ko = c.createOscillator(), kg = c.createGain();
               ko.type = "sine";
-              ko.frequency.setValueAtTime(105, t);
-              ko.frequency.exponentialRampToValueAtTime(52, t + 0.09);
-              kg.gain.setValueAtTime(0.036, t);
-              kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+              ko.frequency.setValueAtTime(92, t);
+              ko.frequency.exponentialRampToValueAtTime(46, t + 0.16);
+              kg.gain.setValueAtTime(0.045, t);
+              kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
               ko.connect(kg); kg.connect(c.destination);
-              ko.start(t); ko.stop(t + 0.14);
+              ko.start(t); ko.stop(t + 0.3);
             }
 
-            // 3. Delicate rain-drop / shaker brush
-            if (gDef.shaker[pos]) {
-              const ns = c.createBufferSource(), hf = c.createBiquadFilter(), hg = c.createGain();
-              ns.buffer = getNoise(c);
-              hf.type = "bandpass";
-              hf.frequency.setValueAtTime(4200, t);
-              hf.Q.setValueAtTime(1.2, t);
-              hg.gain.setValueAtTime(0.007, t);
-              hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-              ns.connect(hf); hf.connect(hg); hg.connect(c.destination);
-              ns.start(t); ns.stop(t + 0.06);
-            }
-
-            // 4. Organic kalimba / acoustic marimba pentatonic pluck
+            // 3. Clear summit bell / harp note with natural valley echo repeat
             const mFreq = gDef.melody[pos];
             if (mFreq) {
-              const mo = c.createOscillator(), mf = c.createBiquadFilter(), mg = c.createGain();
-              mo.type = "triangle";
-              mo.frequency.setValueAtTime(mFreq, t);
-              mf.type = "lowpass";
-              mf.frequency.setValueAtTime(1500, t);
-              mf.frequency.exponentialRampToValueAtTime(520, t + stepSec * 2.2);
-              mg.gain.setValueAtTime(0.0001, t);
-              mg.gain.linearRampToValueAtTime(0.028, t + 0.012);
-              mg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 2.3);
-              mo.connect(mf); mf.connect(mg); mg.connect(c.destination);
-              mo.start(t); mo.stop(t + stepSec * 2.4);
+              triggerSummitNote(c, mFreq, t, stepSec * 2.6, 0.03);
+              triggerSummitNote(c, mFreq, t + stepSec * 1.5, stepSec * 2.2, 0.011); // valley echo!
             }
           }
 
