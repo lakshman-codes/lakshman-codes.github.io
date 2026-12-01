@@ -152,6 +152,13 @@
         flex-direction: column;
         gap: 14px;
       }
+      #projects .projects-archive-note {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        line-height: 1.65;
+        color: var(--c3);
+        max-width: 58ch;
+      }
       #projects .projects-bar {
         display: flex;
         align-items: center;
@@ -505,9 +512,13 @@
         <div class="projects-head">
           <p class="sec-label">// projects</p>
           <h2 class="sec-heading">things i've built.</h2>
+          <p class="projects-archive-note">
+            still adding my projects in slowly, one by one — estimated time of
+            completion is somewhere between 1 hour and 1 century.
+          </p>
           <div class="projects-bar">
             <nav class="projects-filters" id="projects-filters" aria-label="Filter projects">
-              <button class="projects-filter-btn active" type="button" data-filter="all">all</button>
+              <button class="projects-filter-btn active" type="button" data-filter="all">what i've added so far</button>
               <button class="projects-filter-btn" type="button" data-filter="featured">featured</button>
               <button class="projects-filter-btn" type="button" data-filter="ai">ai &amp; agents</button>
               <button class="projects-filter-btn" type="button" data-filter="systems">systems &amp; web</button>
@@ -1303,7 +1314,7 @@
           if (filter === "all") return true;
           if (filter === "featured") return entry.featured;
           const haystack = [entry.status, ...entry.tags].join(" ").toLowerCase();
-          if (filter === "ai") return /\b(ai|llm|agent|agents|llama\.cpp|voice)\b/.test(haystack);
+          if (filter === "ai") return /\b(ai|ml|llm|lightgbm|scikit-learn|agent|agents|llama\.cpp|voice)\b/.test(haystack);
           if (filter === "systems") return /\b(c\+\+20|java|spring|postgres|docker|systems|node\.js|next\.js|react|web|backend)\b/.test(haystack);
           return true;
         }

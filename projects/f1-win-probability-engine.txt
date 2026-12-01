@@ -1,0 +1,11 @@
+<main>f1 win-probability engine</main>
+<text>Leak-free Formula 1 win-probability engine built with Python, scikit-learn, and LightGBM. Outputs calibrated per-driver win probabilities after qualifying using walk-forward evaluation, Elo ratings, weather features, and a capped RSS news adjustment layer.</text>
+<tag>python</tag>
+<tag>lightgbm</tag>
+<tag>scikit-learn</tag>
+<tag>ml</tag>
+<status>ml engine</status>
+<year>2026</year>
+<featured>true</featured>
+<link>github | https://github.com/LaxExe/f1-win-probability-engine</link>
+<link>simulator | https://laxexe.github.io/f1-win-probability-engine/</link>
