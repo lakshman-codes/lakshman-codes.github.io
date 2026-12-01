@@ -160,73 +160,278 @@
         color: color-mix(in srgb, var(--xp-color) 75%, var(--c1, #111));
       }
 
-      /* ── PROJECTS: FULL-BLEED STICKY SPLIT LAYOUT ── */
+      /* ── PROJECTS: HYBRID EDITORIAL SPLIT (LAKSHMAN × KRISH-PATEL) ── */
       #projects.projects-section {
         position: relative !important;
-        width: 100vw !important;
+        width: 100% !important;
         max-width: none !important;
-        left: 50% !important;
-        margin-left: -50vw !important;
-        padding: 0 !important;
+        left: auto !important;
+        margin-left: 0 !important;
+        padding: var(--section-pad-top) var(--page-gutter) var(--section-pad-bottom) !important;
         box-sizing: border-box !important;
         overflow: visible !important;
+        display: flex !important;
+        justify-content: center !important;
       }
       #projects .projects-layout {
         display: grid !important;
-        grid-template-columns: 55fr 45fr !important;
-        align-items: stretch !important;
+        grid-template-columns: minmax(250px, 340px) minmax(0, 1fr) !important;
+        gap: clamp(36px, 6vw, 96px) !important;
+        align-items: start !important;
         width: 100% !important;
-        max-width: none !important;
+        max-width: min(1140px, 100%) !important;
         margin: 0 !important;
         padding: 0 !important;
       }
-      /* LEFT: natural height, no scroll — grows with content */
+      /* LEFT RAIL: sticky anchor, Krish-style 2px left-border filters + Lakshman hairline preview frame */
       #projects .projects-left {
+        position: sticky !important;
+        top: 96px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 22px !important;
+        padding: 0 !important;
         box-sizing: border-box !important;
-        padding: clamp(40px,5.5vw,80px) clamp(20px,3vw,48px) clamp(40px,5.5vw,80px) clamp(28px,6vw,96px) !important;
         overflow: visible !important;
       }
-      #projects .projects-left > *,
-      #projects .projects-left .project-featured-grid,
-      #projects .projects-left .projects-empty {
-        width: 100% !important;
-        max-width: none !important;
-        box-sizing: border-box !important;
+      #projects .projects-left-head {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
-      /* RIGHT: matches left height exactly, rail scrolls inside it */
+      #projects .projects-kicker-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      #projects .projects-count {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        color: var(--c3);
+        text-transform: lowercase;
+      }
+      #projects .projects-subcopy {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        line-height: 1.65;
+        color: var(--c3);
+        max-width: 30ch;
+      }
+      #projects .projects-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 2px;
+      }
+      #projects .projects-filter-btn {
+        appearance: none;
+        background: transparent;
+        border: 0;
+        border-left: 2px solid transparent;
+        padding: 2px 0 2px 14px;
+        text-align: left;
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        font-weight: 400;
+        color: var(--c3);
+        cursor: none;
+        transition: color 0.2s ease, border-color 0.2s ease;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      #projects .projects-filter-btn:hover {
+        color: var(--c5);
+      }
+      #projects .projects-filter-btn.active {
+        border-left-color: var(--c5);
+        color: var(--c5);
+        font-weight: 600;
+      }
+      #projects .projects-filter-count {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        color: var(--c3);
+        font-weight: 400;
+      }
+      /* Sticky live preview window (desktop) */
+      #projects .projects-preview-box {
+        margin-top: 4px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(4px);
+        overflow: hidden;
+        transition: border-color 0.25s ease;
+      }
+      #projects .projects-preview-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: color-mix(in srgb, var(--c1) 45%, transparent);
+        overflow: hidden;
+      }
+      #projects .projects-preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+        opacity: 1;
+        transition: opacity 0.25s ease;
+      }
+      #projects .projects-preview-img.is-fading {
+        opacity: 0;
+      }
+      #projects .projects-preview-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        border-top: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        color: var(--c3);
+        text-transform: lowercase;
+      }
+      #projects .projects-preview-title {
+        color: var(--c5);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* RIGHT PANE: Krish-style right-aligned borderless vertical list over the birds */
       #projects .projects-right {
         display: flex !important;
         flex-direction: column !important;
-        align-self: stretch !important;
-        box-sizing: border-box !important;
-        padding: clamp(40px,5.5vw,80px) clamp(28px,6vw,96px) clamp(40px,5.5vw,80px) clamp(20px,3vw,48px) !important;
-        border-left: 1px solid var(--border, rgba(0,0,0,0.09)) !important;
-        overflow: hidden !important;
+        align-items: flex-end !important;
+        padding: 6px 0 0 !important;
+        border-left: none !important;
+        overflow: visible !important;
       }
-      #projects .projects-right-top {
-        flex-shrink: 0 !important;
-        margin-bottom: 16px !important;
+      #projects .projects-list {
+        width: 100%;
+        max-width: 660px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        opacity: 1;
+        transition: opacity 0.25s ease;
       }
-      #projects .projects-rail {
-        flex: 1 1 0 !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        scrollbar-width: thin !important;
-        scrollbar-color: var(--c4, rgba(0,0,0,0.18)) transparent !important;
+      #projects .projects-list.is-fading {
+        opacity: 0;
       }
-      #projects .projects-rail::-webkit-scrollbar { width: 3px !important; }
-      #projects .projects-rail::-webkit-scrollbar-track { background: transparent !important; }
-      #projects .projects-rail::-webkit-scrollbar-thumb {
-        background: var(--c4, rgba(0,0,0,0.18)) !important;
-        border-radius: 2px !important;
+      #projects .proj-item {
+        text-align: right;
+        padding: 4px 0 24px;
+        border-bottom: 1px solid color-mix(in srgb, var(--border) 48%, transparent);
+        transition: border-color 0.22s ease;
       }
-      #projects .projects-rail-list {
-        width: 100% !important;
-        max-width: none !important;
-        display: flex !important;
-        flex-direction: column !important;
+      #projects .proj-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
       }
-      #projects .projects-empty { flex-shrink: 0 !important; }
+      #projects .proj-item.is-active {
+        border-bottom-color: var(--c4);
+      }
+      #projects .proj-meta {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+        color: var(--c3);
+        text-transform: lowercase;
+        margin-bottom: 6px;
+      }
+      #projects .proj-num {
+        color: var(--c4);
+      }
+      #projects .proj-featured-dot {
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--c5);
+        vertical-align: middle;
+        margin-right: 4px;
+      }
+      #projects .proj-title {
+        font-family: var(--font-sans);
+        font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--c5);
+        line-height: 1.3;
+        margin: 0;
+      }
+      #projects .proj-desc {
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        line-height: 1.62;
+        color: var(--c4);
+        margin: 6px 0 0 auto;
+        max-width: 56ch;
+      }
+      #projects .proj-mobile-media {
+        display: none;
+      }
+      #projects .proj-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      #projects .proj-tag {
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        line-height: 1.2;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--c1) 86%, transparent);
+        color: var(--c4);
+        border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      }
+      #projects .proj-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 18px;
+        margin-top: 12px;
+      }
+      #projects .proj-link {
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        color: var(--c3);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: color-mix(in srgb, var(--c3) 55%, transparent);
+        transition: color 0.18s ease, text-decoration-color 0.18s ease;
+        cursor: none;
+      }
+      #projects .proj-link:hover {
+        color: var(--c5);
+        text-decoration-color: var(--c5);
+      }
+      #projects .projects-empty {
+        display: none;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--c3);
+        text-align: right;
+        width: 100%;
+      }
+      #projects .projects-empty.show {
+        display: block;
+      }
 
       /* ── MOBILE & TABLET OVERRIDES FOR INLINE LAYOUT RULES ── */
       @media (max-width: 900px) {
@@ -239,27 +444,69 @@
           bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
         }
         #projects.projects-section {
-          width: 100% !important;
-          left: auto !important;
-          margin-left: 0 !important;
-          padding: var(--section-pad-top) 0 var(--section-pad-bottom) !important;
+          padding: var(--section-pad-top) 20px var(--section-pad-bottom) !important;
         }
         #projects .projects-layout {
           grid-template-columns: 1fr !important;
-          gap: 32px !important;
+          gap: 28px !important;
         }
         #projects .projects-left {
-          padding: 0 20px !important;
+          position: static !important;
+          top: auto !important;
+          gap: 16px !important;
+        }
+        #projects .projects-filters {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+        }
+        #projects .projects-filter-btn {
+          border-left: none;
+          border-bottom: 2px solid transparent;
+          padding: 4px 0;
+          cursor: pointer;
+        }
+        #projects .projects-filter-btn.active {
+          border-bottom-color: var(--c5);
+        }
+        #projects .projects-preview-box {
+          display: none;
         }
         #projects .projects-right {
-          padding: 28px 20px 0 !important;
-          border-left: none !important;
-          border-top: 1px solid var(--border, rgba(0,0,0,0.09)) !important;
-          overflow: visible !important;
+          align-items: stretch !important;
+          padding: 0 !important;
         }
-        #projects .projects-rail {
-          flex: none !important;
-          overflow: visible !important;
+        #projects .projects-list {
+          max-width: none;
+          gap: 28px;
+        }
+        #projects .proj-item {
+          text-align: left;
+        }
+        #projects .proj-meta,
+        #projects .proj-tags,
+        #projects .proj-links {
+          justify-content: flex-start;
+        }
+        #projects .proj-desc {
+          margin: 6px 0 0 0;
+          max-width: none;
+        }
+        #projects .proj-mobile-media {
+          display: block;
+          margin: 12px 0 10px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-card);
+          overflow: hidden;
+          background: color-mix(in srgb, var(--c1) 45%, transparent);
+        }
+        #projects .proj-mobile-media img {
+          width: 100%;
+          height: auto;
+          display: block;
+        }
+        #projects .proj-link {
+          cursor: pointer;
         }
       }
     </style>
@@ -467,34 +714,47 @@
     <!-- PROJECTS -->
     <section class="projects-section" id="projects">
       <div class="projects-layout">
-        <div class="projects-left">
-          <p class="sec-label">// projects</p>
-          <h2 class="ph-title">things i've<br />built.</h2>
-          <p class="projects-note">
-            <span class="projects-note-label">featured</span>
-            <span>
-              scroll through some of my projects below<br />and on the rail to
-              right
-            </span>
-          </p>
-          <div class="project-featured-grid" id="project-featured-grid"></div>
-          <div class="projects-empty" id="projects-featured-empty">
-            featured projects will show up here once the project entries load.
+        <aside class="projects-left">
+          <div class="projects-left-head">
+            <div class="projects-kicker-row">
+              <p class="sec-label">// projects</p>
+              <span class="projects-count" id="projects-count">00 builds</span>
+            </div>
+            <h2 class="ph-title">things i've<br />built.</h2>
+            <p class="projects-subcopy">
+              hover any project on the right to preview it here, or filter by category.
+            </p>
           </div>
-        </div>
-        <aside class="projects-right">
-          <div class="projects-right-top">
-            <div>
-              <p class="projects-rail-label">project rail</p>
+          <nav class="projects-filters" id="projects-filters" aria-label="Filter projects">
+            <button class="projects-filter-btn active" type="button" data-filter="all">
+              all <span class="projects-filter-count" data-count-for="all">00</span>
+            </button>
+            <button class="projects-filter-btn" type="button" data-filter="featured">
+              featured <span class="projects-filter-count" data-count-for="featured">00</span>
+            </button>
+            <button class="projects-filter-btn" type="button" data-filter="ai">
+              ai &amp; agents <span class="projects-filter-count" data-count-for="ai">00</span>
+            </button>
+            <button class="projects-filter-btn" type="button" data-filter="systems">
+              systems &amp; web <span class="projects-filter-count" data-count-for="systems">00</span>
+            </button>
+          </nav>
+          <div class="projects-preview-box" id="projects-preview-box">
+            <div class="projects-preview-stage">
+              <img class="projects-preview-img" id="projects-preview-img" src="" alt="Selected project preview" />
+            </div>
+            <div class="projects-preview-caption">
+              <span class="projects-preview-title" id="projects-preview-title">preview</span>
+              <span id="projects-preview-index">01 / 00</span>
             </div>
           </div>
-          <div class="projects-rail" id="projects-rail">
-            <div class="projects-rail-list" id="projects-rail-list"></div>
-          </div>
-          <div class="projects-empty" id="projects-list-empty">
+        </aside>
+        <div class="projects-right">
+          <div class="projects-list" id="projects-list"></div>
+          <div class="projects-empty" id="projects-empty">
             projects will show up here once the project entries load.
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -1255,15 +1515,23 @@
         loadExperienceEntries();
 
         /* PROJECTS */
-        const projectFeaturedGrid = document.getElementById("project-featured-grid");
-        const projectsRailList = document.getElementById("projects-rail-list");
-        const projectsFeaturedEmpty = document.getElementById("projects-featured-empty");
-        const projectsListEmpty = document.getElementById("projects-list-empty");
+        const projectsListEl = document.getElementById("projects-list");
+        const projectsEmptyEl = document.getElementById("projects-empty");
+        const projectsCountEl = document.getElementById("projects-count");
+        const projectsFilterBtns = Array.from(document.querySelectorAll(".projects-filter-btn"));
+        const previewBoxEl = document.getElementById("projects-preview-box");
+        const previewImgEl = document.getElementById("projects-preview-img");
+        const previewTitleEl = document.getElementById("projects-preview-title");
+        const previewIndexEl = document.getElementById("projects-preview-index");
+
+        let allProjectEntries = [];
+        let activeProjectFilter = "all";
+        let activePreviewSrc = "";
+        let previewSwapTimer = null;
 
         function parseProjectFile(source, filename) {
           return {
-            title:
-              getTags(source, "main")[0] || filename.replace(/\.txt$/i, ""),
+            title: getTags(source, "main")[0] || filename.replace(/\.txt$/i, ""),
             text: getTags(source, "text")[0] || "",
             preview: normalizeText(getTags(source, "text")[0] || ""),
             image: sanitizeUrl(getTags(source, "image")[0] || ""),
@@ -1275,138 +1543,133 @@
           };
         }
 
-        function buildProjectLinks(links) {
-          if (!links.length) return "";
-          return `
-            <div class="project-links">
-              ${links
-                .map(
-                  (link) => `
-                    <a class="project-link-btn" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">
-                      <span>${escapeHTML(link.label)}</span>
-                    </a>
-                  `,
-                )
-                .join("")}
-            </div>
-          `;
+        function matchesProjectFilter(entry, filter) {
+          if (filter === "all") return true;
+          if (filter === "featured") return entry.featured;
+          const haystack = [entry.status, ...entry.tags].join(" ").toLowerCase();
+          if (filter === "ai") return /\b(ai|llm|agent|agents|llama\.cpp|voice)\b/.test(haystack);
+          if (filter === "systems") return /\b(c\+\+20|java|spring|postgres|docker|systems|node\.js|next\.js|react|web|backend)\b/.test(haystack);
+          return true;
         }
 
-        function buildProjectNoticeCard() {
+        function updateProjectPreview(entry, index, total) {
+          if (!previewBoxEl || !previewImgEl) return;
+          if (!entry || !entry.image || entry.image === "#") {
+            previewBoxEl.style.display = "none";
+            return;
+          }
+          previewBoxEl.style.display = "";
+          if (previewTitleEl) previewTitleEl.textContent = entry.title;
+          if (previewIndexEl) {
+            previewIndexEl.textContent = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+          }
+          if (activePreviewSrc === entry.image) return;
+          activePreviewSrc = entry.image;
+          if (previewSwapTimer) window.clearTimeout(previewSwapTimer);
+          previewImgEl.classList.add("is-fading");
+          previewSwapTimer = window.setTimeout(() => {
+            previewImgEl.src = entry.image;
+            previewImgEl.alt = `${entry.title} preview`;
+            previewImgEl.classList.remove("is-fading");
+          }, 140);
+        }
+
+        function buildProjectRow(entry, index) {
+          const metaParts = [entry.status, entry.year].filter(Boolean).join(" · ");
+          const featuredBadge = entry.featured ? `<span class="proj-featured-dot" aria-hidden="true"></span>featured` : "";
+          const tagsHtml = entry.tags.length
+            ? `<div class="proj-tags">${entry.tags.map((tag) => `<span class="proj-tag">${escapeHTML(tag)}</span>`).join("")}</div>`
+            : "";
+          const linksHtml = entry.links.length
+            ? `<div class="proj-links">${entry.links.map((link) => `<a class="proj-link" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">${escapeHTML(link.label)} &rarr;</a>`).join("")}</div>`
+            : "";
+          const mobileMediaHtml = entry.image && entry.image !== "#"
+            ? `<div class="proj-mobile-media"><img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.title)} preview" loading="lazy" /></div>`
+            : "";
+
           return `
-            <article class="project-card project-card-note">
-              <div class="project-top">
-                <span class="project-index">site note</span>
-                <span class="project-status">updating</span>
+            <article class="proj-item${index === 0 ? " is-active" : ""}" data-proj-index="${index}">
+              <div class="proj-meta">
+                ${featuredBadge ? `<span>${featuredBadge}</span>` : ""}
+                ${metaParts ? `<span>${escapeHTML(metaParts)}</span>` : ""}
+                <span class="proj-num">${String(index + 1).padStart(2, "0")}</span>
               </div>
-              <div class="project-note-stack">
-                <h3 class="project-title">archive still loading in.</h3>
-                <p class="project-note-copy">
-                  this is a partial snapshot for now. i am still digging up
-                  older builds, polishing them a little, and getting them onto
-                  the site.
-                </p>
-                <div class="project-note-inline">
-                  <span class="project-note-label">eta</span>
-                  <p class="project-note-copy">
-                    somewhere between 1 hour and 1 century.
-                  </p>
-                </div>
-              </div>
+              <h3 class="proj-title">${escapeHTML(entry.title)}</h3>
+              ${mobileMediaHtml}
+              <p class="proj-desc">${escapeHTML(entry.preview)}</p>
+              ${tagsHtml}
+              ${linksHtml}
             </article>
           `;
         }
 
-        function buildProjectMedia(image, title) {
-          if (!image || image === "#") return "";
-          return `
-            <div class="project-media">
-              <img src="${escapeHTML(image)}" alt="${escapeHTML(title)} preview image" loading="lazy" />
-            </div>
-          `;
+        function renderProjectList(filter, animate = false) {
+          if (!projectsListEl) return;
+          const visibleEntries = allProjectEntries.filter((e) => matchesProjectFilter(e, filter));
+
+          const applyRender = () => {
+            projectsListEl.innerHTML = visibleEntries.map((entry, i) => buildProjectRow(entry, i)).join("");
+            if (projectsCountEl) {
+              projectsCountEl.textContent = `${String(visibleEntries.length).padStart(2, "0")} builds`;
+            }
+            if (projectsEmptyEl) {
+              projectsEmptyEl.classList.toggle("show", visibleEntries.length === 0);
+            }
+            if (visibleEntries.length) {
+              updateProjectPreview(visibleEntries[0], 0, visibleEntries.length);
+            }
+            const items = Array.from(projectsListEl.querySelectorAll(".proj-item"));
+            items.forEach((itemEl) => {
+              const idx = Number(itemEl.dataset.projIndex);
+              const activate = () => {
+                items.forEach((el) => el.classList.toggle("is-active", el === itemEl));
+                updateProjectPreview(visibleEntries[idx], idx, visibleEntries.length);
+              };
+              itemEl.addEventListener("mouseenter", activate);
+              itemEl.addEventListener("focusin", activate);
+            });
+            projectsListEl.classList.remove("is-fading");
+          };
+
+          if (animate) {
+            projectsListEl.classList.add("is-fading");
+            window.setTimeout(applyRender, 200);
+          } else {
+            applyRender();
+          }
         }
 
-        function buildProjectTags(tags, featured = false) {
-          const tagList = featured ? ["featured", ...tags] : tags;
-          if (!tagList.length) return "";
-          return `
-            <div class="project-tags">
-              ${tagList
-                .map(
-                  (tag) =>
-                    `<span class="project-tag">${escapeHTML(tag)}</span>`,
-                )
-                .join("")}
-            </div>
-          `;
-        }
-
-        function buildProjectCard(entry, index, featured = false) {
-          const meta = [entry.status, entry.year].filter(Boolean).join(" · ");
-          return `
-            <article class="${featured ? "project-featured-card" : "project-card"}">
-              <div class="project-card-frame">
-                <div class="project-top">
-                  <span class="project-index">${String(index + 1).padStart(2, "0")}</span>
-                  ${meta ? `<span class="project-status">${escapeHTML(meta)}</span>` : ""}
-                </div>
-                <div class="project-main">
-                  <h3 class="project-title">${escapeHTML(entry.title)}</h3>
-                  ${buildProjectMedia(entry.image, entry.title)}
-                  <p class="project-copy">${escapeHTML(entry.preview)}</p>
-                </div>
-                <div class="project-bottom">
-                  ${buildProjectTags(entry.tags, featured)}
-                  ${buildProjectLinks(entry.links)}
-                </div>
-              </div>
-            </article>
-          `;
-        }
+        projectsFilterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextFilter = btn.dataset.filter || "all";
+            if (nextFilter === activeProjectFilter) return;
+            activeProjectFilter = nextFilter;
+            projectsFilterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+            renderProjectList(activeProjectFilter, true);
+          });
+        });
 
         async function loadProjectEntries() {
           try {
-            const projectEntries = await loadManifestEntries(
+            allProjectEntries = await loadManifestEntries(
               "projects/index.txt",
               "projects",
               parseProjectFile,
             );
-
-            const featuredEntries = (
-              projectEntries.some((entry) => entry.featured)
-                ? projectEntries.filter((entry) => entry.featured)
-                : projectEntries
-            ).slice(0, 2);
-            const featuredEntrySet = new Set(featuredEntries);
-            const railEntries = projectEntries.filter(
-              (entry) => !featuredEntrySet.has(entry),
-            );
-
-            projectFeaturedGrid.innerHTML = featuredEntries
-              .map((entry, index) => buildProjectCard(entry, index, true))
-              .join("");
-            projectsRailList.innerHTML =
-              buildProjectNoticeCard() +
-              (railEntries.length ? railEntries : projectEntries)
-                .map((entry, index) => buildProjectCard(entry, index, false))
-                .join("");
-            projectsFeaturedEmpty.classList.toggle(
-              "show",
-              featuredEntries.length === 0,
-            );
-            projectsListEmpty.classList.toggle(
-              "show",
-              projectEntries.length === 0,
-            );
+            ["all", "featured", "ai", "systems"].forEach((key) => {
+              const badge = document.querySelector(`[data-count-for="${key}"]`);
+              if (badge) {
+                const count = allProjectEntries.filter((e) => matchesProjectFilter(e, key)).length;
+                badge.textContent = String(count).padStart(2, "0");
+              }
+            });
+            renderProjectList(activeProjectFilter, false);
           } catch (error) {
-            projectFeaturedGrid.innerHTML = "";
-            projectsRailList.innerHTML = "";
-            projectsFeaturedEmpty.textContent =
-              "couldn't load featured projects. check the projects folder and serve the site through a local server.";
-            projectsListEmpty.textContent =
-              "couldn't load the project rail. check the projects folder and serve the site through a local server.";
-            projectsFeaturedEmpty.classList.add("show");
-            projectsListEmpty.classList.add("show");
+            if (projectsListEl) projectsListEl.innerHTML = "";
+            if (projectsEmptyEl) {
+              projectsEmptyEl.textContent = "couldn't load projects. check the projects folder and serve the site through a local server.";
+              projectsEmptyEl.classList.add("show");
+            }
           }
         }
 
