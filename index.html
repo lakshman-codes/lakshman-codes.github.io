@@ -232,11 +232,6 @@
         color: var(--c3);
         margin-bottom: 6px;
       }
-      #projects .proj-item.is-spotlight .proj-preview-wrap {
-        grid-template-rows: 1fr;
-        opacity: 1;
-        margin-top: 14px;
-      }
       @media (max-width: 900px) {
         #projects .proj-item.is-spotlight {
           padding: 16px;
@@ -311,11 +306,17 @@
           opacity 0.24s ease,
           margin-top 0.28s ease;
       }
-      #projects .proj-item.has-live:hover .proj-preview-wrap,
-      #projects .proj-item.has-live:focus-within .proj-preview-wrap {
+      #projects .proj-item.has-live.is-open .proj-preview-wrap {
         grid-template-rows: 1fr;
         opacity: 1;
         margin-top: 14px;
+      }
+      @media (hover: hover) {
+        #projects .proj-item.has-live:hover .proj-preview-wrap {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          margin-top: 14px;
+        }
       }
       #projects .proj-preview-inner {
         overflow: hidden;
@@ -397,11 +398,6 @@
         transform: translateY(-1px);
       }
       @media (hover: none) {
-        #projects .proj-preview-wrap {
-          grid-template-rows: 1fr;
-          opacity: 1;
-          margin-top: 12px;
-        }
         #projects .proj-preview-card {
           cursor: pointer;
         }
@@ -545,17 +541,18 @@
               <path d="M6.5 10.5V20h11v-9.5" />
             </svg>
           </span>
-          <span class="nav-label">𖠿 home</span>
+          <span class="nav-label"><span class="nav-glyph">𖠿 </span>home</span>
         </a>
         <a class="nav-item" href="#about" data-section="about">
           <span class="nav-tick"></span>
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="3.5" />
-              <path d="M5.5 19c1.6-3 4-4.5 6.5-4.5S16.9 16 18.5 19" />
+              <circle cx="12" cy="12" r="8.5" />
+              <line x1="12" y1="11" x2="12" y2="16" />
+              <circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none" />
             </svg>
           </span>
-          <span class="nav-label">ℹ about</span>
+          <span class="nav-label"><span class="nav-glyph">i </span>about</span>
         </a>
         <a class="nav-item" href="#experience" data-section="experience">
           <span class="nav-tick"></span>
@@ -566,7 +563,7 @@
               <path d="M4 11.5h16" />
             </svg>
           </span>
-          <span class="nav-label"># experience</span>
+          <span class="nav-label"><span class="nav-glyph"># </span>experience</span>
         </a>
         <a class="nav-item" href="#projects" data-section="projects">
           <span class="nav-tick"></span>
@@ -575,7 +572,7 @@
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
             </svg>
           </span>
-          <span class="nav-label">/ projects</span>
+          <span class="nav-label"><span class="nav-glyph">/ </span>projects</span>
         </a>
         <a class="nav-item" href="#contact" data-section="contact">
           <span class="nav-tick"></span>
@@ -585,7 +582,7 @@
               <path d="m4.5 7 7.5 6 7.5-6" />
             </svg>
           </span>
-          <span class="nav-label">⌯⌲ contact</span>
+          <span class="nav-label"><span class="nav-glyph">⌯⌲ </span>contact</span>
         </a>
       </nav>
       <div class="topbar-right">
@@ -878,8 +875,8 @@
           <span class="ipod-battery" aria-hidden="true"><span></span></span>
         </div>
         <div class="ipod-now">
-          <div class="ipod-title" id="ipod-title">Midnight Compile</div>
-          <div class="ipod-artist" id="ipod-artist">Late Night Tape</div>
+          <div class="ipod-title" id="ipod-title">Sunday Vinyl</div>
+          <div class="ipod-artist" id="ipod-artist">Cinnamon Tape</div>
         </div>
         <div class="ipod-progress" id="ipod-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="ipod-progress-fill" id="ipod-progress-fill"></div>
@@ -1607,7 +1604,7 @@
               <div class="proj-title-row">
                 <div class="proj-title-wrap">
                   <h3 class="proj-title">${escapeHTML(entry.title)}</h3>
-                  ${hasPreview && !isSpotlight ? `<span class="proj-live-pill"><span class="proj-live-dot${isLive ? "" : " is-repo"}" aria-hidden="true"></span>${isLive ? "hover to preview" : "hover for repo"}</span>` : ""}
+                  ${hasPreview ? `<span class="proj-live-pill"><span class="proj-live-dot${isLive ? "" : " is-repo"}" aria-hidden="true"></span>${isLive ? "preview" : "repo"}</span>` : ""}
                 </div>
                 ${entry.year ? `<span class="proj-year">${escapeHTML(entry.year)}</span>` : ""}
               </div>
@@ -1625,6 +1622,12 @@
 
           const applyRender = () => {
             projectsListEl.innerHTML = visibleEntries.map(buildProjectRow).join("");
+            projectsListEl.querySelectorAll(".proj-item.has-live").forEach((item) => {
+              item.addEventListener("click", (e) => {
+                if (e.target.closest("a")) return;
+                item.classList.toggle("is-open");
+              });
+            });
             if (projectsCountEl) {
               projectsCountEl.textContent = `${String(visibleEntries.length).padStart(2, "0")} projects`;
             }
@@ -1779,18 +1782,23 @@
           if (!ipod || !wheel) return;
 
           const TRACKS = [
-            { title: "Midnight Compile", artist: "Late Night Tape", bpm: 84, dur: 168, preset: 0 },
-            { title: "Waterloo Rain", artist: "Glass & Static", bpm: 72, dur: 196, preset: 1 },
-            { title: "Analog Drift", artist: "Tape Loop 04", bpm: 96, dur: 174, preset: 2 },
-            { title: "Neon Transit", artist: "Night Bus FM", bpm: 108, dur: 184, preset: 3 },
-            { title: "Quiet Hours", artist: "Minimal Keys", bpm: 68, dur: 212, preset: 4 },
+            { title: "Sunday Vinyl", artist: "Cinnamon Tape", bpm: 86, dur: 176, preset: 0 },
+            { title: "Pixel Dusk", artist: "Kyoto 98", bpm: 94, dur: 192, preset: 1 },
+            { title: "Coffee & Rain", artist: "Lo-Fi Study", bpm: 78, dur: 164, preset: 2 },
+            { title: "Velvet Drive", artist: "Midnight Club", bpm: 112, dur: 188, preset: 3 },
+            { title: "Starlight Loop", artist: "Soft Static", bpm: 66, dur: 208, preset: 4 },
           ];
           const CHORDS = [
-            [[293.66, 349.23, 440.0, 523.25], [220.0, 261.63, 329.63, 392.0], [233.08, 293.66, 349.23, 440.0], [196.0, 246.94, 293.66, 392.0]],
-            [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 440.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 349.23]],
-            [[246.94, 293.66, 369.99, 440.0], [196.0, 246.94, 293.66, 369.99], [220.0, 277.18, 329.63, 415.3], [164.81, 196.0, 246.94, 329.63]],
-            [[293.66, 369.99, 440.0, 554.37], [246.94, 293.66, 369.99, 440.0], [196.0, 246.94, 293.66, 369.99], [220.0, 277.18, 329.63, 392.0]],
-            [[261.63, 311.13, 392.0, 466.16], [233.08, 293.66, 349.23, 440.0], [207.65, 261.63, 311.13, 392.0], [196.0, 246.94, 293.66, 349.23]],
+            /* Sunday Vinyl: Fmaj9 -> Em7 -> Dm9 -> Cmaj9 */
+            [[349.23, 440.0, 523.25, 659.25], [329.63, 392.0, 493.88, 587.33], [293.66, 349.23, 440.0, 523.25], [261.63, 329.63, 392.0, 493.88]],
+            /* Pixel Dusk: City-pop Abmaj7 -> Gm7 -> Fm9 -> Eb6/9 */
+            [[415.30, 523.25, 622.25, 783.99], [392.00, 466.16, 587.33, 698.46], [349.23, 415.30, 523.25, 622.25], [311.13, 392.00, 466.16, 523.25]],
+            /* Coffee & Rain: Bossa-lo-fi Bm7 -> E9 -> Amaj7 -> F#m7 */
+            [[246.94, 293.66, 369.99, 440.00], [329.63, 415.30, 493.88, 587.33], [220.00, 277.18, 329.63, 415.30], [185.00, 220.00, 277.18, 329.63]],
+            /* Velvet Drive: Disco-funk Cm9 -> Fm9 -> Bb13 -> Ebmaj9 */
+            [[261.63, 311.13, 392.00, 466.16], [349.23, 415.30, 523.25, 622.25], [233.08, 293.66, 349.23, 415.30], [311.13, 392.00, 466.16, 587.33]],
+            /* Starlight Loop: Dreamy Dmaj9 -> Bm9 -> Gmaj7 -> A6 */
+            [[293.66, 369.99, 440.00, 554.37], [246.94, 293.66, 369.99, 493.88], [196.00, 246.94, 293.66, 369.99], [220.00, 277.18, 329.63, 369.99]],
           ];
 
           let idx = 0, playing = false, elapsed = 0, lastFrame = performance.now();

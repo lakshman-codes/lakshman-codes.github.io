@@ -2415,6 +2415,9 @@ section[data-display-number]::after {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .nav-glyph {
+    display: none;
+  }
   .nav-item.active .nav-label {
     letter-spacing: 0.02em;
     -webkit-text-stroke: 0;
