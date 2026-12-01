@@ -1198,27 +1198,7 @@ section[data-display-number]::after {
   align-items: flex-start;
 }
 .projects-section::before {
-  background:
-    radial-gradient(
-      circle at 84% 22%,
-      color-mix(in srgb, var(--c1) 26%, transparent),
-      transparent 30%
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--c1) 16%, transparent) 0,
-      transparent 36%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 40px,
-      color-mix(in srgb, var(--c3) 5%, transparent) 40px 41px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 40px,
-      color-mix(in srgb, var(--c3) 5%, transparent) 40px 41px
-    );
+  background: none;
 }
 .projects-layout {
   position: relative;
