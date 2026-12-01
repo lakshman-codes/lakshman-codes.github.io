@@ -1891,6 +1891,137 @@
           render();
           requestAnimationFrame(loop);
         })();
+
+        /* ── SUBTLE TACTILE UI CLICK & HOVER SOUNDS ── */
+        (function initUiClickSounds() {
+          const INTERACTIVE_SEL = [
+            "a",
+            "button",
+            ".nav-item",
+            ".ll-row",
+            ".project-card",
+            ".project-featured-card",
+            ".experience-card",
+            ".projects-filter-btn",
+            ".about-dot",
+            ".ipod-progress",
+            '[role="button"]'
+          ].join(",");
+
+          let uiCtx = null;
+          let unlocked = false;
+          let lastHoverAt = 0;
+          let lastClickAt = 0;
+          let lastHoveredEl = null;
+          window.uiSoundsEnabled = true;
+
+          function ensureCtx() {
+            if (!window.uiSoundsEnabled) return null;
+            if (!uiCtx) {
+              const C = window.AudioContext || window.webkitAudioContext;
+              if (!C) return null;
+              uiCtx = new C();
+            }
+            if (uiCtx.state === "suspended") {
+              uiCtx.resume().catch(() => {});
+            }
+            return uiCtx;
+          }
+
+          function unlock() {
+            const c = ensureCtx();
+            if (c && c.state === "running") unlocked = true;
+          }
+          window.addEventListener("pointerdown", unlock, { passive: true });
+          window.addEventListener("keydown", unlock, { passive: true });
+
+          function playHoverTick() {
+            if (!window.uiSoundsEnabled || isTouch) return;
+            const nowMs = performance.now();
+            if (nowMs - lastHoverAt < 55) return;
+            const c = uiCtx;
+            if (!c || c.state !== "running") return;
+            lastHoverAt = nowMs;
+
+            const t = c.currentTime;
+            const osc = c.createOscillator();
+            const flt = c.createBiquadFilter();
+            const gain = c.createGain();
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(1650, t);
+            osc.frequency.exponentialRampToValueAtTime(620, t + 0.011);
+
+            flt.type = "bandpass";
+            flt.frequency.setValueAtTime(1400, t);
+            flt.Q.setValueAtTime(1.4, t);
+
+            gain.gain.setValueAtTime(0.011, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.013);
+
+            osc.connect(flt);
+            flt.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t);
+            osc.stop(t + 0.015);
+          }
+
+          function playClickSnap() {
+            if (!window.uiSoundsEnabled) return;
+            const nowMs = performance.now();
+            if (nowMs - lastClickAt < 40) return;
+            const c = ensureCtx();
+            if (!c) return;
+            lastClickAt = nowMs;
+
+            const t = c.currentTime;
+            // Crisp upper tactile click
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(980, t);
+            osc.frequency.exponentialRampToValueAtTime(240, t + 0.02);
+            gain.gain.setValueAtTime(0.028, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t);
+            osc.stop(t + 0.024);
+
+            // Soft low-end mechanical thump
+            const sub = c.createOscillator();
+            const subGain = c.createGain();
+            sub.type = "sine";
+            sub.frequency.setValueAtTime(170, t);
+            sub.frequency.exponentialRampToValueAtTime(75, t + 0.024);
+            subGain.gain.setValueAtTime(0.022, t);
+            subGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+            sub.connect(subGain);
+            subGain.connect(c.destination);
+            sub.start(t);
+            sub.stop(t + 0.028);
+          }
+
+          document.addEventListener("pointerover", (e) => {
+            if (isTouch) return;
+            const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+            if (!target) {
+              lastHoveredEl = null;
+              return;
+            }
+            if (target === lastHoveredEl) return;
+            lastHoveredEl = target;
+            if (unlocked || (uiCtx && uiCtx.state === "running")) {
+              playHoverTick();
+            }
+          }, { passive: true });
+
+          document.addEventListener("pointerdown", (e) => {
+            const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+            if (!target) return;
+            playClickSnap();
+          }, { passive: true });
+        })();
       })();
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
