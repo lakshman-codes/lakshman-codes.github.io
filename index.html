@@ -221,6 +221,12 @@
         justify-content: space-between;
         gap: 16px;
       }
+      #projects .proj-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
       #projects .proj-title {
         font-family: var(--font-sans);
         font-size: 1.05rem;
@@ -229,6 +235,27 @@
         color: var(--c5);
         line-height: 1.4;
         margin: 0;
+      }
+      #projects .proj-live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        color: var(--c3);
+        text-transform: lowercase;
+        transition: color 0.2s ease;
+      }
+      #projects .proj-live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #22c55e;
+        flex-shrink: 0;
+      }
+      #projects .proj-item.has-live:hover .proj-live-pill {
+        color: var(--c5);
       }
       #projects .proj-year {
         font-family: var(--font-mono);
@@ -242,6 +269,112 @@
         line-height: 1.6;
         color: var(--c4);
         margin: 4px 0 0;
+      }
+      /* Hover-reveal clickable live site preview */
+      #projects .proj-preview-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        margin-top: 0;
+        transition:
+          grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.24s ease,
+          margin-top 0.28s ease;
+      }
+      #projects .proj-item.has-live:hover .proj-preview-wrap,
+      #projects .proj-item.has-live:focus-within .proj-preview-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-top: 14px;
+      }
+      #projects .proj-preview-inner {
+        overflow: hidden;
+      }
+      #projects .proj-preview-card {
+        display: block;
+        position: relative;
+        max-width: 520px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        text-decoration: none;
+        overflow: hidden;
+        cursor: none;
+        transition: border-color 0.2s ease, transform 0.22s ease;
+      }
+      #projects .proj-preview-card:hover {
+        border-color: var(--c5);
+        transform: translateY(-2px);
+      }
+      #projects .proj-preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--c1) 70%, transparent);
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: var(--c3);
+      }
+      #projects .proj-preview-url {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #projects .proj-preview-cta {
+        color: var(--c5);
+        font-weight: 500;
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      #projects .proj-preview-card:hover .proj-preview-cta {
+        transform: translateX(2px);
+      }
+      #projects .proj-preview-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--c1) 45%, transparent);
+      }
+      #projects .proj-preview-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #projects .proj-preview-card:hover .proj-preview-media img {
+        transform: scale(1.025);
+      }
+      #projects .proj-preview-overlay {
+        position: absolute;
+        inset: auto 12px 12px auto;
+        padding: 5px 11px;
+        background: var(--c5);
+        color: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+        border-radius: 999px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      #projects .proj-preview-card:hover .proj-preview-overlay {
+        transform: translateY(-1px);
+      }
+      @media (hover: none) {
+        #projects .proj-preview-wrap {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          margin-top: 12px;
+        }
+        #projects .proj-preview-card {
+          cursor: pointer;
+        }
       }
       #projects .proj-tags {
         display: flex;
@@ -1298,12 +1431,18 @@
         let activeProjectFilter = "all";
 
         function parseProjectFile(source, filename) {
+          const links = getTags(source, "link").map((raw) => parseLinkValue(raw));
+          const liveLink = links.find(
+            (l) => l.href && l.href !== "#" && !/github\.com/i.test(l.href)
+          ) || null;
           return {
             title: getTags(source, "main")[0] || filename.replace(/\.txt$/i, ""),
             text: getTags(source, "text")[0] || "",
             preview: normalizeText(getTags(source, "text")[0] || ""),
+            image: sanitizeUrl(getTags(source, "image")[0] || ""),
             tags: getTags(source, "tag"),
-            links: getTags(source, "link").map((raw) => parseLinkValue(raw)),
+            links,
+            liveLink,
             featured: parseBooleanTag(getTags(source, "featured")[0] || ""),
             status: getTags(source, "status")[0] || "",
             year: getTags(source, "year")[0] || "",
@@ -1320,20 +1459,46 @@
         }
 
         function buildProjectRow(entry) {
+          const hasLivePreview = Boolean(entry.liveLink && entry.image && entry.image !== "#");
+          const displayHost = entry.liveLink
+            ? entry.liveLink.href.replace(/^https?:\/\//i, "").replace(/\/$/, "")
+            : "";
           const tagsHtml = entry.tags.length
             ? `<div class="proj-tags">${entry.tags.map((tag) => `<span class="proj-tag">${escapeHTML(tag)}</span>`).join("")}</div>`
             : "";
           const linksHtml = entry.links.length
             ? `<div class="proj-links">${entry.links.map((link) => `<a class="proj-link" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">${escapeHTML(link.label)} &rarr;</a>`).join("")}</div>`
             : "";
+          const previewHtml = hasLivePreview
+            ? `
+              <div class="proj-preview-wrap">
+                <div class="proj-preview-inner">
+                  <a class="proj-preview-card" href="${escapeHTML(entry.liveLink.href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHTML(entry.title)} live site">
+                    <div class="proj-preview-bar">
+                      <span class="proj-preview-url">${escapeHTML(displayHost)}</span>
+                      <span class="proj-preview-cta">open live site &#8599;</span>
+                    </div>
+                    <div class="proj-preview-media">
+                      <img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.title)} live site preview" loading="lazy" />
+                      <span class="proj-preview-overlay">try it live &#8599;</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            `
+            : "";
 
           return `
-            <article class="proj-item">
+            <article class="proj-item${hasLivePreview ? " has-live" : ""}">
               <div class="proj-title-row">
-                <h3 class="proj-title">${escapeHTML(entry.title)}</h3>
+                <div class="proj-title-wrap">
+                  <h3 class="proj-title">${escapeHTML(entry.title)}</h3>
+                  ${hasLivePreview ? `<span class="proj-live-pill"><span class="proj-live-dot" aria-hidden="true"></span>hover to preview</span>` : ""}
+                </div>
                 ${entry.year ? `<span class="proj-year">${escapeHTML(entry.year)}</span>` : ""}
               </div>
               <p class="proj-desc">${escapeHTML(entry.preview)}</p>
+              ${previewHtml}
               ${tagsHtml}
               ${linksHtml}
             </article>

@@ -7,5 +7,6 @@
 <status>ml engine</status>
 <year>2026</year>
 <featured>true</featured>
+<image>projects/assets/f1-engine.png</image>
 <link>github | https://github.com/LaxExe/f1-win-probability-engine</link>
 <link>simulator | https://laxexe.github.io/f1-win-probability-engine/</link>

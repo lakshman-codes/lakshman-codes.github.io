@@ -7,5 +7,6 @@
 <status>web app</status>
 <year>2026</year>
 <featured>false</featured>
+<image>projects/assets/swipe-markets.png</image>
 <link>github | https://github.com/LaxExe/SwipeMarkets</link>
 <link>live | https://swipe-markets.vercel.app</link>
