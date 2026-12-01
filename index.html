@@ -875,8 +875,8 @@
           <span class="ipod-battery" aria-hidden="true"><span></span></span>
         </div>
         <div class="ipod-now">
-          <div class="ipod-title" id="ipod-title">Turbo Disco</div>
-          <div class="ipod-artist" id="ipod-artist">Circuit 88</div>
+          <div class="ipod-title" id="ipod-title">Breakbeat 170</div>
+          <div class="ipod-artist" id="ipod-artist">Liquid DnB</div>
         </div>
         <div class="ipod-progress" id="ipod-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="ipod-progress-fill" id="ipod-progress-fill"></div>
@@ -1782,23 +1782,54 @@
           if (!ipod || !wheel) return;
 
           const TRACKS = [
-            { title: "Turbo Disco", artist: "Circuit 88", bpm: 124, dur: 162, preset: 0 },
-            { title: "Neon Sprint", artist: "Hyperwave", bpm: 130, dur: 158, preset: 1 },
-            { title: "Arcade Rush", artist: "Bitshift", bpm: 134, dur: 148, preset: 2 },
-            { title: "Solar Bounce", artist: "Nu-Funk FM", bpm: 122, dur: 170, preset: 3 },
-            { title: "Skyline Pulse", artist: "Club 2099", bpm: 128, dur: 166, preset: 4 },
+            { title: "Breakbeat 170", artist: "Liquid DnB", bpm: 170, dur: 144, preset: 0 },
+            { title: "Hyperpop Glint", artist: "PC Wave", bpm: 154, dur: 138, preset: 1 },
+            { title: "Chiptune Dash", artist: "8-Bit Turbo", bpm: 160, dur: 132, preset: 2 },
+            { title: "UK Garage 2-Step", artist: "London FM", bpm: 138, dur: 152, preset: 3 },
+            { title: "Electro Funk", artist: "Laser Groove", bpm: 146, dur: 148, preset: 4 },
           ];
+          /* 16-step (16th-note) patterns: distinct fast genres with real drums, bass, and catchy melodies */
           const GROOVES = [
-            /* Turbo Disco (French-house D minor / F major disco) */
-            { chords: [[293.66, 349.23, 440.0, 523.25], [349.23, 440.0, 523.25, 659.25], [392.0, 493.88, 587.33, 698.46], [329.63, 392.0, 493.88, 659.25]], arp: [0, 2, 1, 3, 2, 3, 1, 2], wave: "sawtooth" },
-            /* Neon Sprint (Synthwave A minor -> F -> C -> G) */
-            { chords: [[220.0, 261.63, 329.63, 440.0], [349.23, 440.0, 523.25, 659.25], [261.63, 329.63, 392.0, 523.25], [392.0, 493.88, 587.33, 783.99]], arp: [0, 1, 2, 3, 2, 1, 3, 2], wave: "square" },
-            /* Arcade Rush (Upbeat electro-pop E major) */
-            { chords: [[329.63, 415.30, 493.88, 659.25], [246.94, 329.63, 369.99, 493.88], [277.18, 329.63, 415.30, 554.37], [220.0, 277.18, 329.63, 440.0]], arp: [0, 3, 1, 2, 3, 1, 2, 0], wave: "square" },
-            /* Solar Bounce (Nu-disco funk G major) */
-            { chords: [[392.0, 493.88, 587.33, 739.99], [329.63, 392.0, 493.88, 659.25], [261.63, 329.63, 392.0, 493.88], [293.66, 369.99, 440.0, 587.33]], arp: [0, 2, 3, 1, 0, 3, 2, 1], wave: "triangle" },
-            /* Skyline Pulse (Uplifting house C minor -> Ab -> Bb -> Gm) */
-            { chords: [[261.63, 311.13, 392.0, 523.25], [415.30, 523.25, 622.25, 783.99], [233.08, 293.66, 349.23, 466.16], [392.0, 466.16, 587.33, 698.46]], arp: [0, 1, 3, 2, 1, 3, 2, 3], wave: "sawtooth" },
+            { /* 0: Breakbeat 170 (Liquid Drum & Bass) */
+              kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+              hat:   [1,0,1,1, 1,0,1,0, 1,1,1,0, 1,0,1,1],
+              bass:  [146.83,0,146.83,0, 0,0,174.61,0, 196.00,0,174.61,0, 130.81,0,146.83,0],
+              lead:  [587.33,659.25,783.99,0, 880.00,0,783.99,659.25, 587.33,0,523.25,659.25, 783.99,880.00,1046.5,0],
+              wave:  "sawtooth", filter: 2800
+            },
+            { /* 1: Hyperpop Glint (Bright energetic synth-pop) */
+              kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,1,0,0],
+              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+              hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+              bass:  [261.63,0,261.63,293.66, 329.63,0,349.23,0, 392.00,0,349.23,329.63, 293.66,0,261.63,0],
+              lead:  [1046.5,0,1174.66,1318.5, 0,1046.5,1318.5,1567.98, 1396.91,1318.5,1174.66,0, 1046.5,1174.66,1318.5,1567.98],
+              wave:  "triangle", filter: 3600
+            },
+            { /* 2: Chiptune Dash (Fast 8-bit arcade) */
+              kick:  [1,0,1,0, 0,0,1,0, 1,0,0,0, 1,0,1,0],
+              snare: [0,0,0,0, 1,0,0,1, 0,0,1,0, 0,0,1,0],
+              hat:   [1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,1,1],
+              bass:  [164.81,164.81,329.63,164.81, 196.00,196.00,392.00,196.00, 220.00,220.00,440.00,220.00, 246.94,246.94,493.88,246.94],
+              lead:  [659.25,783.99,987.77,1318.5, 987.77,783.99,659.25,783.99, 880.00,1046.5,1318.5,1567.98, 1318.5,1046.5,987.77,783.99],
+              wave:  "square", filter: 3200
+            },
+            { /* 3: UK Garage 2-Step (Syncopated shuffle) */
+              kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+              hat:   [0,0,1,0, 0,1,1,0, 0,0,1,1, 0,1,1,0],
+              bass:  [130.81,0,0,155.56, 0,0,174.61,0, 196.00,0,174.61,0, 155.56,0,130.81,0],
+              lead:  [523.25,0,622.25,0, 783.99,698.46,0,622.25, 587.33,0,698.46,783.99, 0,932.33,783.99,622.25],
+              wave:  "triangle", filter: 2400
+            },
+            { /* 4: Electro Funk (Fast syncopated groove) */
+              kick:  [1,0,0,0, 1,0,0,1, 1,0,0,0, 1,0,1,0],
+              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+              hat:   [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,1,1,0],
+              bass:  [196.00,0,392.00,196.00, 0,220.00,246.94,0, 293.66,0,587.33,293.66, 246.94,220.00,196.00,0],
+              lead:  [783.99,0,880.00,987.77, 1174.66,0,987.77,880.00, 783.99,987.77,0,1174.66, 1318.5,1174.66,987.77,880.00],
+              wave:  "sawtooth", filter: 3000
+            },
           ];
 
           let idx = 0, playing = false, elapsed = 0, lastFrame = performance.now();
@@ -1815,7 +1846,7 @@
 
           function getNoise(c) {
             if (noiseBuf) return noiseBuf;
-            const buf = c.createBuffer(1, c.sampleRate * 0.05, c.sampleRate);
+            const buf = c.createBuffer(1, c.sampleRate * 0.12, c.sampleRate);
             const data = buf.getChannelData(0);
             for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
             noiseBuf = buf;
@@ -1839,73 +1870,77 @@
             const c = getCtx();
             if (!c) return;
             const gDef = GROOVES[track.preset % GROOVES.length];
-            const barIdx = Math.floor(step / 8) % gDef.chords.length;
-            const pos = step % 8; // 8th notes per bar
+            const pos = step % 16;
+            const barShift = Math.floor(step / 16) % 2 === 1 ? 1.12246 : 1; // subtle 2-bar tonal lift
             step++;
-            const chord = gDef.chords[barIdx];
             const t = c.currentTime;
-            const stepSec = 60 / track.bpm / 2;
+            const stepSec = 60 / track.bpm / 4; // 16th-note resolution!
 
-            // 1. Punchy 4-on-the-floor kick on beats 1, 2, 3, 4
-            if (pos % 2 === 0) {
+            // 1. Punchy Kick
+            if (gDef.kick[pos]) {
               const ko = c.createOscillator(), kg = c.createGain();
               ko.type = "sine";
-              ko.frequency.setValueAtTime(145, t);
-              ko.frequency.exponentialRampToValueAtTime(46, t + 0.09);
-              kg.gain.setValueAtTime(0.075, t);
-              kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+              ko.frequency.setValueAtTime(160, t);
+              ko.frequency.exponentialRampToValueAtTime(44, t + 0.075);
+              kg.gain.setValueAtTime(0.085, t);
+              kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.095);
               ko.connect(kg); kg.connect(c.destination);
-              ko.start(t); ko.stop(t + 0.12);
-            } else {
-              // 2. Crisp off-beat disco hi-hat
+              ko.start(t); ko.stop(t + 0.1);
+            }
+
+            // 2. Crisp Snare / Clap
+            if (gDef.snare[pos]) {
+              const ns = c.createBufferSource(), sf = c.createBiquadFilter(), sg = c.createGain();
+              ns.buffer = getNoise(c);
+              sf.type = "bandpass";
+              sf.frequency.setValueAtTime(1900, t);
+              sf.Q.setValueAtTime(0.9, t);
+              sg.gain.setValueAtTime(0.045, t);
+              sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+              ns.connect(sf); sf.connect(sg); sg.connect(c.destination);
+              ns.start(t); ns.stop(t + 0.09);
+            }
+
+            // 3. Fast 16th Hi-Hat
+            if (gDef.hat[pos]) {
               const ns = c.createBufferSource(), hf = c.createBiquadFilter(), hg = c.createGain();
               ns.buffer = getNoise(c);
               hf.type = "highpass";
-              hf.frequency.setValueAtTime(6800, t);
-              hg.gain.setValueAtTime(0.018, t);
-              hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+              hf.frequency.setValueAtTime(7500, t);
+              hg.gain.setValueAtTime(pos % 2 === 1 ? 0.016 : 0.01, t);
+              hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
               ns.connect(hf); hf.connect(hg); hg.connect(c.destination);
-              ns.start(t); ns.stop(t + 0.05);
+              ns.start(t); ns.stop(t + 0.036);
             }
 
-            // 3. Bouncy octave bassline on every 8th note
-            const bo = c.createOscillator(), bf = c.createBiquadFilter(), bg = c.createGain();
-            bo.type = "triangle";
-            bo.frequency.setValueAtTime(chord[0] * (pos % 2 === 0 ? 0.5 : 1), t);
-            bf.type = "lowpass";
-            bf.frequency.setValueAtTime(680, t);
-            bg.gain.setValueAtTime(0.042, t);
-            bg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 0.85);
-            bo.connect(bf); bf.connect(bg); bg.connect(c.destination);
-            bo.start(t); bo.stop(t + stepSec * 0.9);
+            // 4. Driving Bassline
+            const bFreq = gDef.bass[pos];
+            if (bFreq) {
+              const bo = c.createOscillator(), bf = c.createBiquadFilter(), bg = c.createGain();
+              bo.type = "sawtooth";
+              bo.frequency.setValueAtTime(bFreq * 0.5, t);
+              bf.type = "lowpass";
+              bf.frequency.setValueAtTime(620, t);
+              bg.gain.setValueAtTime(0.042, t);
+              bg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 1.4);
+              bo.connect(bf); bf.connect(bg); bg.connect(c.destination);
+              bo.start(t); bo.stop(t + stepSec * 1.5);
+            }
 
-            // 4. Bright upbeat synth arpeggio pluck
-            const noteFreq = chord[gDef.arp[pos] % chord.length];
-            const ao = c.createOscillator(), af = c.createBiquadFilter(), ag = c.createGain();
-            ao.type = gDef.wave;
-            ao.frequency.setValueAtTime(noteFreq * (pos === 6 ? 2 : 1), t);
-            af.type = "lowpass";
-            af.frequency.setValueAtTime(2200, t);
-            af.frequency.exponentialRampToValueAtTime(650, t + stepSec * 0.9);
-            ag.gain.setValueAtTime(0.0001, t);
-            ag.gain.linearRampToValueAtTime(0.024, t + 0.01);
-            ag.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 0.92);
-            ao.connect(af); af.connect(ag); ag.connect(c.destination);
-            ao.start(t); ao.stop(t + stepSec);
-
-            // 5. Rhythmic chord stab on beat 1 & off-beat 6
-            if (pos === 0 || pos === 5) {
-              chord.slice(1).forEach((f) => {
-                const co = c.createOscillator(), cf = c.createBiquadFilter(), cg = c.createGain();
-                co.type = "triangle";
-                co.frequency.setValueAtTime(f, t);
-                cf.type = "lowpass";
-                cf.frequency.setValueAtTime(1750, t);
-                cg.gain.setValueAtTime(0.014, t);
-                cg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 1.4);
-                co.connect(cf); cf.connect(cg); cg.connect(c.destination);
-                co.start(t); co.stop(t + stepSec * 1.45);
-              });
+            // 5. Fast Upbeat Lead Melody
+            const lFreq = gDef.lead[pos];
+            if (lFreq) {
+              const lo = c.createOscillator(), lf = c.createBiquadFilter(), lg = c.createGain();
+              lo.type = gDef.wave;
+              lo.frequency.setValueAtTime(lFreq * (pos >= 12 ? barShift : 1), t);
+              lf.type = "lowpass";
+              lf.frequency.setValueAtTime(gDef.filter, t);
+              lf.frequency.exponentialRampToValueAtTime(900, t + stepSec * 1.3);
+              lg.gain.setValueAtTime(0.0001, t);
+              lg.gain.linearRampToValueAtTime(0.026, t + 0.008);
+              lg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 1.35);
+              lo.connect(lf); lf.connect(lg); lg.connect(c.destination);
+              lo.start(t); lo.stop(t + stepSec * 1.45);
             }
           }
 
@@ -1927,7 +1962,7 @@
             playing = true;
             step = 0;
             playStep(TRACKS[idx]);
-            timer = window.setInterval(() => { if (playing) playStep(TRACKS[idx]); }, (60 / TRACKS[idx].bpm / 2) * 1000);
+            timer = window.setInterval(() => { if (playing) playStep(TRACKS[idx]); }, (60 / TRACKS[idx].bpm / 4) * 1000);
             render();
           }
 
