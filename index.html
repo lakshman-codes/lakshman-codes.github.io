@@ -875,8 +875,8 @@
           <span class="ipod-battery" aria-hidden="true"><span></span></span>
         </div>
         <div class="ipod-now">
-          <div class="ipod-title" id="ipod-title">Breakbeat 170</div>
-          <div class="ipod-artist" id="ipod-artist">Liquid DnB</div>
+          <div class="ipod-title" id="ipod-title">Morning Dew</div>
+          <div class="ipod-artist" id="ipod-artist">Cedar &amp; Moss</div>
         </div>
         <div class="ipod-progress" id="ipod-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="ipod-progress-fill" id="ipod-progress-fill"></div>
@@ -1782,53 +1782,38 @@
           if (!ipod || !wheel) return;
 
           const TRACKS = [
-            { title: "Breakbeat 170", artist: "Liquid DnB", bpm: 170, dur: 144, preset: 0 },
-            { title: "Hyperpop Glint", artist: "PC Wave", bpm: 154, dur: 138, preset: 1 },
-            { title: "Chiptune Dash", artist: "8-Bit Turbo", bpm: 160, dur: 132, preset: 2 },
-            { title: "UK Garage 2-Step", artist: "London FM", bpm: 138, dur: 152, preset: 3 },
-            { title: "Electro Funk", artist: "Laser Groove", bpm: 146, dur: 148, preset: 4 },
+            { title: "Morning Dew", artist: "Cedar & Moss", bpm: 118, dur: 184, preset: 0 },
+            { title: "Pine Trail", artist: "Forest Tape", bpm: 120, dur: 192, preset: 1 },
+            { title: "River Stones", artist: "Still Water", bpm: 116, dur: 178, preset: 2 },
+            { title: "Sunlit Canopy", artist: "Meadow Echo", bpm: 122, dur: 188, preset: 3 },
+            { title: "Evening Cricket", artist: "Dusk Meadow", bpm: 114, dur: 204, preset: 4 },
           ];
-          /* 16-step (16th-note) patterns: distinct fast genres with real drums, bass, and catchy melodies */
+          /* Peaceful, organic nature-inspired ~120 BPM 8th-note pentatonic & acoustic patterns */
           const GROOVES = [
-            { /* 0: Breakbeat 170 (Liquid Drum & Bass) */
-              kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
-              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
-              hat:   [1,0,1,1, 1,0,1,0, 1,1,1,0, 1,0,1,1],
-              bass:  [146.83,0,146.83,0, 0,0,174.61,0, 196.00,0,174.61,0, 130.81,0,146.83,0],
-              lead:  [587.33,659.25,783.99,0, 880.00,0,783.99,659.25, 587.33,0,523.25,659.25, 783.99,880.00,1046.5,0],
-              wave:  "sawtooth", filter: 2800
+            { /* 0: Morning Dew (C major pentatonic kalimba) */
+              pad:    [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
+              melody: [523.25, 0, 659.25, 587.33, 0, 783.99, 659.25, 0],
+              shaker: [1, 0, 1, 0, 1, 0, 1, 1]
             },
-            { /* 1: Hyperpop Glint (Bright energetic synth-pop) */
-              kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,1,0,0],
-              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-              hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-              bass:  [261.63,0,261.63,293.66, 329.63,0,349.23,0, 392.00,0,349.23,329.63, 293.66,0,261.63,0],
-              lead:  [1046.5,0,1174.66,1318.5, 0,1046.5,1318.5,1567.98, 1396.91,1318.5,1174.66,0, 1046.5,1174.66,1318.5,1567.98],
-              wave:  "triangle", filter: 3600
+            { /* 1: Pine Trail (G major warm marimba) */
+              pad:    [[196.00, 246.94, 293.66], [164.81, 196.00, 246.94], [261.63, 329.63, 392.00], [293.66, 369.99, 440.00]],
+              melody: [392.00, 493.88, 0, 587.33, 659.25, 0, 587.33, 493.88],
+              shaker: [1, 0, 0, 1, 1, 0, 1, 0]
             },
-            { /* 2: Chiptune Dash (Fast 8-bit arcade) */
-              kick:  [1,0,1,0, 0,0,1,0, 1,0,0,0, 1,0,1,0],
-              snare: [0,0,0,0, 1,0,0,1, 0,0,1,0, 0,0,1,0],
-              hat:   [1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,1,1],
-              bass:  [164.81,164.81,329.63,164.81, 196.00,196.00,392.00,196.00, 220.00,220.00,440.00,220.00, 246.94,246.94,493.88,246.94],
-              lead:  [659.25,783.99,987.77,1318.5, 987.77,783.99,659.25,783.99, 880.00,1046.5,1318.5,1567.98, 1318.5,1046.5,987.77,783.99],
-              wave:  "square", filter: 3200
+            { /* 2: River Stones (D major tranquil water harp) */
+              pad:    [[293.66, 369.99, 440.00], [246.94, 293.66, 369.99], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63]],
+              melody: [587.33, 0, 739.99, 0, 880.00, 739.99, 659.25, 0],
+              shaker: [0, 0, 1, 0, 0, 0, 1, 0]
             },
-            { /* 3: UK Garage 2-Step (Syncopated shuffle) */
-              kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
-              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-              hat:   [0,0,1,0, 0,1,1,0, 0,0,1,1, 0,1,1,0],
-              bass:  [130.81,0,0,155.56, 0,0,174.61,0, 196.00,0,174.61,0, 155.56,0,130.81,0],
-              lead:  [523.25,0,622.25,0, 783.99,698.46,0,622.25, 587.33,0,698.46,783.99, 0,932.33,783.99,622.25],
-              wave:  "triangle", filter: 2400
+            { /* 3: Sunlit Canopy (F major leafy bell pluck) */
+              pad:    [[174.61, 220.00, 261.63], [293.66, 349.23, 440.00], [233.08, 293.66, 349.23], [261.63, 329.63, 392.00]],
+              melody: [698.46, 0, 659.25, 523.25, 587.33, 0, 783.99, 698.46],
+              shaker: [1, 0, 1, 0, 1, 1, 0, 1]
             },
-            { /* 4: Electro Funk (Fast syncopated groove) */
-              kick:  [1,0,0,0, 1,0,0,1, 1,0,0,0, 1,0,1,0],
-              snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
-              hat:   [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,1,1,0],
-              bass:  [196.00,0,392.00,196.00, 0,220.00,246.94,0, 293.66,0,587.33,293.66, 246.94,220.00,196.00,0],
-              lead:  [783.99,0,880.00,987.77, 1174.66,0,987.77,880.00, 783.99,987.77,0,1174.66, 1318.5,1174.66,987.77,880.00],
-              wave:  "sawtooth", filter: 3000
+            { /* 4: Evening Cricket (Eb major twilight Rhodes) */
+              pad:    [[311.13, 392.00, 466.16], [261.63, 311.13, 392.00], [207.65, 261.63, 311.13], [233.08, 293.66, 349.23]],
+              melody: [622.25, 0, 587.33, 0, 466.16, 523.25, 622.25, 0],
+              shaker: [0, 1, 0, 0, 0, 1, 0, 0]
             },
           ];
 
@@ -1846,7 +1831,7 @@
 
           function getNoise(c) {
             if (noiseBuf) return noiseBuf;
-            const buf = c.createBuffer(1, c.sampleRate * 0.12, c.sampleRate);
+            const buf = c.createBuffer(1, c.sampleRate * 0.25, c.sampleRate);
             const data = buf.getChannelData(0);
             for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
             noiseBuf = buf;
@@ -1870,77 +1855,82 @@
             const c = getCtx();
             if (!c) return;
             const gDef = GROOVES[track.preset % GROOVES.length];
-            const pos = step % 16;
-            const barShift = Math.floor(step / 16) % 2 === 1 ? 1.12246 : 1; // subtle 2-bar tonal lift
+            const barIdx = Math.floor(step / 8) % gDef.pad.length;
+            const pos = step % 8; // gentle 8th-note grid at ~120 BPM
             step++;
             const t = c.currentTime;
-            const stepSec = 60 / track.bpm / 4; // 16th-note resolution!
+            const stepSec = 60 / track.bpm / 2;
+            const chord = gDef.pad[barIdx];
 
-            // 1. Punchy Kick
-            if (gDef.kick[pos]) {
+            // 1. Warm airy pad + gentle breeze wash on bar downbeat
+            if (pos === 0) {
+              const padDur = stepSec * 7.6;
+              chord.forEach((f, i) => {
+                const o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+                o.type = "sine";
+                o.frequency.setValueAtTime(f * (i === 0 ? 0.5 : 1), t);
+                flt.type = "lowpass";
+                flt.frequency.setValueAtTime(900, t);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.linearRampToValueAtTime(i === 0 ? 0.032 : 0.018, t + 0.35);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + padDur);
+                o.connect(flt); flt.connect(g); g.connect(c.destination);
+                o.start(t); o.stop(t + padDur + 0.06);
+              });
+
+              // Soft rustling leaf / gentle rain breath
+              const ns = c.createBufferSource(), bf = c.createBiquadFilter(), bg = c.createGain();
+              ns.buffer = getNoise(c);
+              ns.loop = true;
+              bf.type = "bandpass";
+              bf.frequency.setValueAtTime(1100, t);
+              bf.Q.setValueAtTime(0.6, t);
+              bg.gain.setValueAtTime(0.0001, t);
+              bg.gain.linearRampToValueAtTime(0.006, t + 0.4);
+              bg.gain.exponentialRampToValueAtTime(0.0001, t + padDur);
+              ns.connect(bf); bf.connect(bg); bg.connect(c.destination);
+              ns.start(t); ns.stop(t + padDur);
+            }
+
+            // 2. Soft organic muffled pulse on beats 1 & 3 (pos 0 and 4)
+            if (pos === 0 || pos === 4) {
               const ko = c.createOscillator(), kg = c.createGain();
               ko.type = "sine";
-              ko.frequency.setValueAtTime(160, t);
-              ko.frequency.exponentialRampToValueAtTime(44, t + 0.075);
-              kg.gain.setValueAtTime(0.085, t);
-              kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.095);
+              ko.frequency.setValueAtTime(105, t);
+              ko.frequency.exponentialRampToValueAtTime(52, t + 0.09);
+              kg.gain.setValueAtTime(0.036, t);
+              kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
               ko.connect(kg); kg.connect(c.destination);
-              ko.start(t); ko.stop(t + 0.1);
+              ko.start(t); ko.stop(t + 0.14);
             }
 
-            // 2. Crisp Snare / Clap
-            if (gDef.snare[pos]) {
-              const ns = c.createBufferSource(), sf = c.createBiquadFilter(), sg = c.createGain();
-              ns.buffer = getNoise(c);
-              sf.type = "bandpass";
-              sf.frequency.setValueAtTime(1900, t);
-              sf.Q.setValueAtTime(0.9, t);
-              sg.gain.setValueAtTime(0.045, t);
-              sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
-              ns.connect(sf); sf.connect(sg); sg.connect(c.destination);
-              ns.start(t); ns.stop(t + 0.09);
-            }
-
-            // 3. Fast 16th Hi-Hat
-            if (gDef.hat[pos]) {
+            // 3. Delicate rain-drop / shaker brush
+            if (gDef.shaker[pos]) {
               const ns = c.createBufferSource(), hf = c.createBiquadFilter(), hg = c.createGain();
               ns.buffer = getNoise(c);
-              hf.type = "highpass";
-              hf.frequency.setValueAtTime(7500, t);
-              hg.gain.setValueAtTime(pos % 2 === 1 ? 0.016 : 0.01, t);
-              hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+              hf.type = "bandpass";
+              hf.frequency.setValueAtTime(4200, t);
+              hf.Q.setValueAtTime(1.2, t);
+              hg.gain.setValueAtTime(0.007, t);
+              hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
               ns.connect(hf); hf.connect(hg); hg.connect(c.destination);
-              ns.start(t); ns.stop(t + 0.036);
+              ns.start(t); ns.stop(t + 0.06);
             }
 
-            // 4. Driving Bassline
-            const bFreq = gDef.bass[pos];
-            if (bFreq) {
-              const bo = c.createOscillator(), bf = c.createBiquadFilter(), bg = c.createGain();
-              bo.type = "sawtooth";
-              bo.frequency.setValueAtTime(bFreq * 0.5, t);
-              bf.type = "lowpass";
-              bf.frequency.setValueAtTime(620, t);
-              bg.gain.setValueAtTime(0.042, t);
-              bg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 1.4);
-              bo.connect(bf); bf.connect(bg); bg.connect(c.destination);
-              bo.start(t); bo.stop(t + stepSec * 1.5);
-            }
-
-            // 5. Fast Upbeat Lead Melody
-            const lFreq = gDef.lead[pos];
-            if (lFreq) {
-              const lo = c.createOscillator(), lf = c.createBiquadFilter(), lg = c.createGain();
-              lo.type = gDef.wave;
-              lo.frequency.setValueAtTime(lFreq * (pos >= 12 ? barShift : 1), t);
-              lf.type = "lowpass";
-              lf.frequency.setValueAtTime(gDef.filter, t);
-              lf.frequency.exponentialRampToValueAtTime(900, t + stepSec * 1.3);
-              lg.gain.setValueAtTime(0.0001, t);
-              lg.gain.linearRampToValueAtTime(0.026, t + 0.008);
-              lg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 1.35);
-              lo.connect(lf); lf.connect(lg); lg.connect(c.destination);
-              lo.start(t); lo.stop(t + stepSec * 1.45);
+            // 4. Organic kalimba / acoustic marimba pentatonic pluck
+            const mFreq = gDef.melody[pos];
+            if (mFreq) {
+              const mo = c.createOscillator(), mf = c.createBiquadFilter(), mg = c.createGain();
+              mo.type = "triangle";
+              mo.frequency.setValueAtTime(mFreq, t);
+              mf.type = "lowpass";
+              mf.frequency.setValueAtTime(1500, t);
+              mf.frequency.exponentialRampToValueAtTime(520, t + stepSec * 2.2);
+              mg.gain.setValueAtTime(0.0001, t);
+              mg.gain.linearRampToValueAtTime(0.028, t + 0.012);
+              mg.gain.exponentialRampToValueAtTime(0.0001, t + stepSec * 2.3);
+              mo.connect(mf); mf.connect(mg); mg.connect(c.destination);
+              mo.start(t); mo.stop(t + stepSec * 2.4);
             }
           }
 
@@ -1962,7 +1952,7 @@
             playing = true;
             step = 0;
             playStep(TRACKS[idx]);
-            timer = window.setInterval(() => { if (playing) playStep(TRACKS[idx]); }, (60 / TRACKS[idx].bpm / 4) * 1000);
+            timer = window.setInterval(() => { if (playing) playStep(TRACKS[idx]); }, (60 / TRACKS[idx].bpm / 2) * 1000);
             render();
           }
 
