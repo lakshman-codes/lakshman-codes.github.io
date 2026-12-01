@@ -1,10 +1,12 @@
-<main>studystreak tracker</main>
-<text>Voice-powered study and activity logger with a GitHub-style 52-week contribution wall, custom activity filters, and streak counters. Speak what you worked on to auto-extract duration, date, and category, backed by Next.js, Firebase Auth, and Cloud Firestore.</text>
+<main>leaflog</main>
+<text>Voice-first daily highlight logger with a monthly contribution wall, living botanical plant garden, and time-lapse study session collections. Speak or write 3–5 highlights a day, rate effort 1–10, and let Gemini auto-categorize entries backed by Firebase and Vercel Blob.</text>
 <tag>next.js</tag>
 <tag>typescript</tag>
+<tag>gemini</tag>
 <tag>firebase</tag>
-<tag>voice</tag>
 <status>web app</status>
 <year>2026</year>
 <featured>false</featured>
+<image>projects/assets/leaflog.png</image>
 <link>github | https://github.com/LaxExe/StudyStreakTracker</link>
+<link>live | https://leaflog-app.vercel.app/dashboard</link>
