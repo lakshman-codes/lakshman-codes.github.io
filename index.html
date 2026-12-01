@@ -254,6 +254,9 @@
         background: #22c55e;
         flex-shrink: 0;
       }
+      #projects .proj-live-dot.is-repo {
+        background: var(--c3);
+      }
       #projects .proj-item.has-live:hover .proj-live-pill {
         color: var(--c5);
       }
@@ -1435,6 +1438,9 @@
           const liveLink = links.find(
             (l) => l.href && l.href !== "#" && !/github\.com/i.test(l.href)
           ) || null;
+          const githubLink = links.find(
+            (l) => l.href && l.href !== "#" && /github\.com/i.test(l.href)
+          ) || null;
           return {
             title: getTags(source, "main")[0] || filename.replace(/\.txt$/i, ""),
             text: getTags(source, "text")[0] || "",
@@ -1443,6 +1449,7 @@
             tags: getTags(source, "tag"),
             links,
             liveLink,
+            githubLink,
             featured: parseBooleanTag(getTags(source, "featured")[0] || ""),
             status: getTags(source, "status")[0] || "",
             year: getTags(source, "year")[0] || "",
@@ -1459,9 +1466,11 @@
         }
 
         function buildProjectRow(entry) {
-          const hasLivePreview = Boolean(entry.liveLink && entry.image && entry.image !== "#");
-          const displayHost = entry.liveLink
-            ? entry.liveLink.href.replace(/^https?:\/\//i, "").replace(/\/$/, "")
+          const targetLink = entry.liveLink || entry.githubLink;
+          const isLive = Boolean(entry.liveLink);
+          const hasPreview = Boolean(targetLink && entry.image && entry.image !== "#");
+          const displayHost = targetLink
+            ? targetLink.href.replace(/^https?:\/\//i, "").replace(/\/$/, "")
             : "";
           const tagsHtml = entry.tags.length
             ? `<div class="proj-tags">${entry.tags.map((tag) => `<span class="proj-tag">${escapeHTML(tag)}</span>`).join("")}</div>`
@@ -1469,18 +1478,18 @@
           const linksHtml = entry.links.length
             ? `<div class="proj-links">${entry.links.map((link) => `<a class="proj-link" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">${escapeHTML(link.label)} &rarr;</a>`).join("")}</div>`
             : "";
-          const previewHtml = hasLivePreview
+          const previewHtml = hasPreview
             ? `
               <div class="proj-preview-wrap">
                 <div class="proj-preview-inner">
-                  <a class="proj-preview-card" href="${escapeHTML(entry.liveLink.href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHTML(entry.title)} live site">
+                  <a class="proj-preview-card" href="${escapeHTML(targetLink.href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHTML(entry.title)} ${isLive ? "live site" : "GitHub docs"}">
                     <div class="proj-preview-bar">
                       <span class="proj-preview-url">${escapeHTML(displayHost)}</span>
-                      <span class="proj-preview-cta">open live site &#8599;</span>
+                      <span class="proj-preview-cta">${isLive ? "open live site &#8599;" : "view github docs &#8599;"}</span>
                     </div>
                     <div class="proj-preview-media">
-                      <img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.title)} live site preview" loading="lazy" />
-                      <span class="proj-preview-overlay">try it live &#8599;</span>
+                      <img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.title)} preview" loading="lazy" />
+                      <span class="proj-preview-overlay">${isLive ? "try it live &#8599;" : "view docs &#8599;"}</span>
                     </div>
                   </a>
                 </div>
@@ -1489,11 +1498,11 @@
             : "";
 
           return `
-            <article class="proj-item${hasLivePreview ? " has-live" : ""}">
+            <article class="proj-item${hasPreview ? " has-live" : ""}">
               <div class="proj-title-row">
                 <div class="proj-title-wrap">
                   <h3 class="proj-title">${escapeHTML(entry.title)}</h3>
-                  ${hasLivePreview ? `<span class="proj-live-pill"><span class="proj-live-dot" aria-hidden="true"></span>hover to preview</span>` : ""}
+                  ${hasPreview ? `<span class="proj-live-pill"><span class="proj-live-dot${isLive ? "" : " is-repo"}" aria-hidden="true"></span>${isLive ? "hover to preview" : "hover for repo"}</span>` : ""}
                 </div>
                 ${entry.year ? `<span class="proj-year">${escapeHTML(entry.year)}</span>` : ""}
               </div>
