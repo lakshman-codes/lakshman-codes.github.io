@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17171a" />
+      <stop offset="100%" stop-color="#070708" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle base -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" />
+  <!-- Subtle architectural hairline frame -->
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+  <!-- Geometric "L" monogram -->
+  <path
+    d="M20 17 H26.2 V41.2 H43.5 V47 H20 Z"
+    fill="#ffffff"
+  />
+  <!-- Minimal architectural dot accent (echoes "lakshman." & terminal prompt) -->
+  <circle cx="44.2" cy="20.8" r="3.4" fill="#ffffff" opacity="0.92" />
+  <!-- Fine hairline diagonal slash accent -->
+  <line x1="36.5" y1="33.5" x2="43.5" y2="26.5" stroke="rgba(255,255,255,0.42)" stroke-width="1.8" stroke-linecap="round" />
+</svg>
