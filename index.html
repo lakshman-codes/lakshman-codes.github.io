@@ -216,64 +216,28 @@
         text-align: left;
       }
       #projects .proj-item.is-spotlight {
-        padding: 22px 24px;
+        padding: 20px 22px;
         border: 1px solid var(--border);
-        border-left: 3px solid var(--c5);
         border-radius: var(--radius-card);
-        background: color-mix(in srgb, var(--bg) 82%, var(--c1));
-        backdrop-filter: blur(4px);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
       }
       #projects .proj-spotlight-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
+        display: inline-block;
         font-family: var(--font-mono);
         font-size: 0.64rem;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         text-transform: lowercase;
-        color: var(--c5);
-        margin-bottom: 8px;
-      }
-      @keyframes spotlightPulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.85); }
-      }
-      #projects .proj-spotlight-kicker .proj-live-dot {
-        animation: spotlightPulse 2s ease-in-out infinite;
-      }
-      #projects .proj-item.is-spotlight .proj-title {
-        font-size: 1.22rem;
+        color: var(--c3);
+        margin-bottom: 6px;
       }
       #projects .proj-item.is-spotlight .proj-preview-wrap {
         grid-template-rows: 1fr;
         opacity: 1;
-        margin-top: 16px;
-      }
-      #projects .proj-link-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        background: var(--c5);
-        color: var(--bg);
-        font-family: var(--font-sans);
-        font-size: 0.8rem;
-        font-weight: 500;
-        text-decoration: none;
-        cursor: none;
-        transition: opacity 0.18s ease, transform 0.18s ease;
-      }
-      #projects .proj-link-primary:hover {
-        opacity: 0.88;
-        transform: translateY(-1px);
+        margin-top: 14px;
       }
       @media (max-width: 900px) {
         #projects .proj-item.is-spotlight {
-          padding: 18px 16px;
-        }
-        #projects .proj-link-primary {
-          cursor: pointer;
+          padding: 16px;
         }
       }
       #projects .proj-title-row {
@@ -1539,17 +1503,7 @@
             : "";
           const isSpotlight = Boolean(entry.spotlight);
           const linksHtml = entry.links.length
-            ? `<div class="proj-links">${
-                isSpotlight && entry.liveLink
-                  ? `<a class="proj-link-primary" href="${escapeHTML(entry.liveLink.href)}" target="_blank" rel="noopener">try inline live &rarr;</a>` +
-                    entry.links
-                      .filter((l) => l.href !== entry.liveLink.href)
-                      .map((link) => `<a class="proj-link" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">${escapeHTML(link.label)} &rarr;</a>`)
-                      .join("")
-                  : entry.links
-                      .map((link) => `<a class="proj-link" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">${escapeHTML(link.label)} &rarr;</a>`)
-                      .join("")
-              }</div>`
+            ? `<div class="proj-links">${entry.links.map((link) => `<a class="proj-link" href="${escapeHTML(link.href)}" target="_blank" rel="noopener">${escapeHTML(link.label)} &rarr;</a>`).join("")}</div>`
             : "";
           const previewHtml = hasPreview
             ? `
@@ -1558,11 +1512,11 @@
                   <a class="proj-preview-card" href="${escapeHTML(targetLink.href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHTML(entry.title)} ${isLive ? "live site" : "GitHub docs"}">
                     <div class="proj-preview-bar">
                       <span class="proj-preview-url">${escapeHTML(displayHost)}</span>
-                      <span class="proj-preview-cta">${isSpotlight ? "try the live simulator &#8599;" : isLive ? "open live site &#8599;" : "view github docs &#8599;"}</span>
+                      <span class="proj-preview-cta">${isLive ? "open live site &#8599;" : "view github docs &#8599;"}</span>
                     </div>
                     <div class="proj-preview-media">
                       <img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.title)} preview" loading="lazy" />
-                      <span class="proj-preview-overlay">${isSpotlight ? "try it in your browser &#8599;" : isLive ? "try it live &#8599;" : "view docs &#8599;"}</span>
+                      <span class="proj-preview-overlay">${isLive ? "try it live &#8599;" : "view docs &#8599;"}</span>
                     </div>
                   </a>
                 </div>
@@ -1572,7 +1526,7 @@
 
           return `
             <article class="proj-item${hasPreview ? " has-live" : ""}${isSpotlight ? " is-spotlight" : ""}">
-              ${isSpotlight ? `<div class="proj-spotlight-kicker"><span class="proj-live-dot" aria-hidden="true"></span>start here · flagship build</div>` : ""}
+              ${isSpotlight ? `<div class="proj-spotlight-kicker">45+ downloads</div>` : ""}
               <div class="proj-title-row">
                 <div class="proj-title-wrap">
                   <h3 class="proj-title">${escapeHTML(entry.title)}</h3>
