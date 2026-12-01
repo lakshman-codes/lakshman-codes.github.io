@@ -1,9 +1,0 @@
-<title>Neon Transit</title>
-<artist>Night Bus FM</artist>
-<album>Downtown Loops</album>
-<mood>groove · 108 bpm</mood>
-<duration>03:04</duration>
-<note>Upbeat disco-tinged chords and rhythmic clicks for late-evening coding.</note>
-<bpm>108</bpm>
-<preset>3</preset>
-<audio></audio>

@@ -1,9 +1,0 @@
-<title>Analog Drift</title>
-<artist>Tape Loop 04</artist>
-<album>Hardware Lab</album>
-<mood>synth · 96 bpm</mood>
-<duration>02:54</duration>
-<note>Crisp arpeggiated pulses and warm basslines for deep-focus sprint sessions.</note>
-<bpm>96</bpm>
-<preset>2</preset>
-<audio></audio>

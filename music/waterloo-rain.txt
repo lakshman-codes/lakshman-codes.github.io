@@ -1,9 +1,0 @@
-<title>Waterloo Rain</title>
-<artist>Glass & Static</artist>
-<album>Campus Walks</album>
-<mood>ambient · 72 bpm</mood>
-<duration>03:16</duration>
-<note>Slow atmospheric pads and soft pulse for rainy afternoons between lectures.</note>
-<bpm>72</bpm>
-<preset>1</preset>
-<audio></audio>

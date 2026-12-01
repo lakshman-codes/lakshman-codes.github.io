@@ -1,5 +1,0 @@
-midnight-compile.txt
-waterloo-rain.txt
-analog-drift.txt
-neon-transit.txt
-quiet-hours.txt

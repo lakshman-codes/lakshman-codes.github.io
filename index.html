@@ -820,61 +820,29 @@
     <button id="next-section-btn" type="button"><span>next</span></button>
     <button id="clear-btn" type="button"><span>clear canvas</span></button>
 
-    <!-- FLOATING BOTTOM-RIGHT LINE-DRAWN DISCO PLAYER -->
-    <aside class="music-dock" id="music-dock" aria-label="Mini music player">
-      <div class="music-popover" id="music-popover" aria-hidden="true">
-        <div class="music-popover-head">
-          <span class="music-popover-kicker">// rotation · flick cards</span>
-          <span class="music-counter"><span id="music-current">01</span> / <span id="music-total">05</span></span>
+    <!-- FLOATING BOTTOM-RIGHT LINE-DRAWN IPOD PLAYER -->
+    <aside class="ipod-player" id="ipod-player" aria-label="Mini iPod music player">
+      <div class="ipod-screen">
+        <div class="ipod-status">
+          <span class="ipod-play-indicator" id="ipod-status-icon">❚❚</span>
+          <span class="ipod-track-num" id="ipod-track-num">1/5</span>
+          <span class="ipod-battery" aria-hidden="true"><span></span></span>
         </div>
-        <div class="music-deck" id="music-deck" aria-live="polite"></div>
-        <div class="music-deck-footer">
-          <div class="music-dots" id="music-dots"></div>
-          <span class="music-state-pill" id="music-state-pill">paused</span>
+        <div class="ipod-now">
+          <div class="ipod-title" id="ipod-title">Midnight Compile</div>
+          <div class="ipod-artist" id="ipod-artist">Late Night Tape</div>
+        </div>
+        <div class="ipod-progress" id="ipod-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="ipod-progress-fill" id="ipod-progress-fill"></div>
         </div>
       </div>
 
-      <div class="music-dock-bar">
-        <div class="music-wheel-wrap" id="music-wheel" role="slider" aria-label="Spin disc wheel to change track or click center to play" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="0">
-          <svg class="music-wheel-svg" viewBox="0 0 320 320" aria-hidden="true">
-            <circle cx="160" cy="160" r="152" class="mw-stroke-faint" />
-            <g class="mw-outer-ticks" id="music-outer-ticks"></g>
-            <g id="music-wheel-rotor" class="mw-rotor">
-              <circle cx="160" cy="160" r="134" class="mw-stroke-strong" />
-              <circle cx="160" cy="160" r="108" class="mw-stroke-mid" stroke-dasharray="34 12 14 10" />
-              <circle cx="160" cy="160" r="82" class="mw-stroke-faint" stroke-dasharray="20 14" />
-              <g id="music-disco-facets"></g>
-              <circle cx="160" cy="160" r="52" class="mw-stroke-strong" />
-              <circle cx="160" cy="116" r="3.5" class="mw-fill-strong" />
-            </g>
-            <g id="music-tonearm" class="mw-tonearm">
-              <circle cx="278" cy="54" r="12" class="mw-stroke-strong mw-fill-bg" />
-              <path d="M278 66 L262 152 L240 184" class="mw-stroke-strong" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-          </svg>
-          <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Play or pause track">
-            <svg class="mw-icon-play" viewBox="0 0 24 24" aria-hidden="true">
-              <polygon points="8,5 19,12 8,19" />
-            </svg>
-            <svg class="mw-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="8" y1="5" x2="8" y2="19" />
-              <line x1="16" y1="5" x2="16" y2="19" />
-            </svg>
-          </button>
-        </div>
-
-        <button class="music-dock-info" id="music-dock-toggle" type="button" aria-expanded="false" aria-controls="music-popover" title="Flick through tracks">
-          <span class="music-dock-title" id="music-dock-title">Midnight Compile</span>
-          <span class="music-dock-sub">
-            <span id="music-dock-meta">lo-fi · 84 bpm</span>
-            <span class="music-eq music-eq-mini" aria-hidden="true"><span></span><span></span><span></span></span>
-          </span>
-        </button>
-
-        <div class="music-dock-actions">
-          <button class="music-mini-btn" id="music-prev-btn" type="button" aria-label="Previous track">&lsaquo;</button>
-          <button class="music-mini-btn" id="music-next-btn" type="button" aria-label="Next track">&rsaquo;</button>
-        </div>
+      <div class="ipod-wheel" id="ipod-wheel" role="slider" aria-label="iPod click wheel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="0">
+        <button class="ipod-wbtn ipod-w-top" id="ipod-menu-btn" type="button" aria-label="Next track">MENU</button>
+        <button class="ipod-wbtn ipod-w-left" id="ipod-prev-btn" type="button" aria-label="Previous track">‹‹</button>
+        <button class="ipod-wbtn ipod-w-right" id="ipod-next-btn" type="button" aria-label="Next track">››</button>
+        <button class="ipod-wbtn ipod-w-bottom" id="ipod-play-bottom" type="button" aria-label="Play or pause">▶❚❚</button>
+        <button class="ipod-center-btn" id="ipod-center-btn" type="button" aria-label="Play or pause"></button>
       </div>
     </aside>
 
@@ -1152,7 +1120,7 @@
         }
         function normalizeText(text) { return text.replace(/\s+/g, " ").trim(); }
         function sanitizeUrl(url) {
-          return /^(https?:\/\/|\/|blog\/|projects\/|hero-images\/|experience\/|music\/)/i.test(url) ? url : "#";
+          return /^(https?:\/\/|\/|blog\/|projects\/|hero-images\/|experience\/)/i.test(url) ? url : "#";
         }
         function sanitizeColor(raw) {
           if (!raw) return "";
@@ -1744,139 +1712,31 @@
           requestAnimationFrame(draw);
         }
 
-        /* ── FLOATING BOTTOM-RIGHT LINE-DRAWN DISCO PLAYER ── */
-        (function initMusicPlayer() {
-          const musicSection = document.getElementById("music-dock");
-          const popoverEl = document.getElementById("music-popover");
-          const dockToggleBtn = document.getElementById("music-dock-toggle");
-          const dockTitleEl = document.getElementById("music-dock-title");
-          const dockMetaEl = document.getElementById("music-dock-meta");
-          const wheelEl = document.getElementById("music-wheel");
-          const rotorEl = document.getElementById("music-wheel-rotor");
-          const ticksGroup = document.getElementById("music-outer-ticks");
-          const facetsGroup = document.getElementById("music-disco-facets");
-          const playBtn = document.getElementById("music-play-btn");
-          const prevBtn = document.getElementById("music-prev-btn");
-          const nextBtn = document.getElementById("music-next-btn");
-          const deckEl = document.getElementById("music-deck");
-          const dotsEl = document.getElementById("music-dots");
-          const currentEl = document.getElementById("music-current");
-          const totalEl = document.getElementById("music-total");
-          const statePill = document.getElementById("music-state-pill");
-          if (!musicSection || !wheelEl || !rotorEl || !deckEl) return;
+        /* ── MINI LINE-DRAWN IPOD PLAYER ── */
+        (function initIpodPlayer() {
+          const ipod = document.getElementById("ipod-player");
+          const wheel = document.getElementById("ipod-wheel");
+          const statusIcon = document.getElementById("ipod-status-icon");
+          const trackNum = document.getElementById("ipod-track-num");
+          const titleEl = document.getElementById("ipod-title");
+          const artistEl = document.getElementById("ipod-artist");
+          const progressEl = document.getElementById("ipod-progress");
+          const progressFill = document.getElementById("ipod-progress-fill");
+          const centerBtn = document.getElementById("ipod-center-btn");
+          const playBottom = document.getElementById("ipod-play-bottom");
+          const prevBtn = document.getElementById("ipod-prev-btn");
+          const nextBtn = document.getElementById("ipod-next-btn");
+          const menuBtn = document.getElementById("ipod-menu-btn");
+          if (!ipod || !wheel) return;
 
-          function setPopoverOpen(open) {
-            if (!popoverEl || !dockToggleBtn) return;
-            musicSection.classList.toggle("is-open", open);
-            popoverEl.setAttribute("aria-hidden", open ? "false" : "true");
-            dockToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-          }
-          if (dockToggleBtn) {
-            dockToggleBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              setPopoverOpen(!musicSection.classList.contains("is-open"));
-            });
-          }
-          document.addEventListener("click", (e) => {
-            if (musicSection.classList.contains("is-open") && !musicSection.contains(e.target)) {
-              setPopoverOpen(false);
-            }
-          });
-
-          const SVG_NS = "http://www.w3.org/2000/svg";
-          // Populate 36 architectural perimeter ticks
-          if (ticksGroup) {
-            for (let i = 0; i < 36; i++) {
-              const deg = i * 10;
-              const rad = (deg * Math.PI) / 180;
-              const major = i % 3 === 0;
-              const r1 = major ? 142 : 146;
-              const r2 = 152;
-              const line = document.createElementNS(SVG_NS, "line");
-              line.setAttribute("x1", (160 + r1 * Math.cos(rad)).toFixed(2));
-              line.setAttribute("y1", (160 + r1 * Math.sin(rad)).toFixed(2));
-              line.setAttribute("x2", (160 + r2 * Math.cos(rad)).toFixed(2));
-              line.setAttribute("y2", (160 + r2 * Math.sin(rad)).toFixed(2));
-              line.setAttribute("class", major ? "mw-stroke-mid" : "mw-stroke-faint");
-              ticksGroup.appendChild(line);
-            }
-          }
-          // Populate line-drawn disco facet spokes + rim diamonds on rotor
-          if (facetsGroup) {
-            for (let i = 0; i < 12; i++) {
-              const deg = i * 30;
-              const rad = (deg * Math.PI) / 180;
-              const line = document.createElementNS(SVG_NS, "line");
-              line.setAttribute("x1", (160 + 50 * Math.cos(rad)).toFixed(2));
-              line.setAttribute("y1", (160 + 50 * Math.sin(rad)).toFixed(2));
-              line.setAttribute("x2", (160 + 128 * Math.cos(rad)).toFixed(2));
-              line.setAttribute("y2", (160 + 128 * Math.sin(rad)).toFixed(2));
-              line.setAttribute("class", i % 2 === 0 ? "mw-stroke-faint" : "mw-stroke-whisper");
-              facetsGroup.appendChild(line);
-
-              const dx = 160 + 124 * Math.cos(rad);
-              const dy = 160 + 124 * Math.sin(rad);
-              const facet = document.createElementNS(SVG_NS, "rect");
-              facet.setAttribute("x", (dx - 2.2).toFixed(2));
-              facet.setAttribute("y", (dy - 2.2).toFixed(2));
-              facet.setAttribute("width", "4.4");
-              facet.setAttribute("height", "4.4");
-              facet.setAttribute("transform", `rotate(${deg + 45} ${dx.toFixed(2)} ${dy.toFixed(2)})`);
-              facet.setAttribute("class", "mw-stroke-mid mw-fill-bg");
-              facetsGroup.appendChild(facet);
-            }
-          }
-
-          const FALLBACK_TRACKS = [
-            { title: "Midnight Compile", artist: "Late Night Tape", album: "Systems & Coffee", mood: "lo-fi · 84 bpm", duration: "02:48", note: "Warm electric piano chords for 2am debugging and shipping clean builds.", bpm: 84, preset: 0, audio: "", links: [] },
-            { title: "Waterloo Rain", artist: "Glass & Static", album: "Campus Walks", mood: "ambient · 72 bpm", duration: "03:16", note: "Slow atmospheric pads and soft pulse for rainy afternoons between lectures.", bpm: 72, preset: 1, audio: "", links: [] },
-            { title: "Analog Drift", artist: "Tape Loop 04", album: "Hardware Lab", mood: "synth · 96 bpm", duration: "02:54", note: "Crisp arpeggiated pulses and warm basslines for deep-focus sprint sessions.", bpm: 96, preset: 2, audio: "", links: [] },
-            { title: "Neon Transit", artist: "Night Bus FM", album: "Downtown Loops", mood: "groove · 108 bpm", duration: "03:04", note: "Upbeat disco-tinged chords and rhythmic clicks for late-evening coding.", bpm: 108, preset: 3, audio: "", links: [] },
-            { title: "Quiet Hours", artist: "Minimal Keys", album: "After Midnight", mood: "minimal · 68 bpm", duration: "03:32", note: "Sparse, meditative chords to wind down after closing the last terminal tab.", bpm: 68, preset: 4, audio: "", links: [] },
+          const TRACKS = [
+            { title: "Midnight Compile", artist: "Late Night Tape", bpm: 84, dur: 168, preset: 0 },
+            { title: "Waterloo Rain", artist: "Glass & Static", bpm: 72, dur: 196, preset: 1 },
+            { title: "Analog Drift", artist: "Tape Loop 04", bpm: 96, dur: 174, preset: 2 },
+            { title: "Neon Transit", artist: "Night Bus FM", bpm: 108, dur: 184, preset: 3 },
+            { title: "Quiet Hours", artist: "Minimal Keys", bpm: 68, dur: 212, preset: 4 },
           ];
-
-          function parseDurationSec(str) {
-            const parts = (str || "03:00").split(":").map(Number);
-            if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
-              return Math.max(10, parts[0] * 60 + parts[1]);
-            }
-            return 180;
-          }
-          function formatTime(sec) {
-            const s = Math.max(0, Math.floor(sec));
-            return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-          }
-
-          function parseMusicFile(source, filename) {
-            const title = getTags(source, "title")[0] || filename.replace(/\.txt$/i, "").replace(/[-_]+/g, " ");
-            const audioRaw = (getTags(source, "audio")[0] || "").trim();
-            return {
-              title: normalizeText(title),
-              artist: normalizeText(getTags(source, "artist")[0] || "lakshman"),
-              album: normalizeText(getTags(source, "album")[0] || "rotation"),
-              mood: normalizeText(getTags(source, "mood")[0] || "focus"),
-              duration: normalizeText(getTags(source, "duration")[0] || "03:00"),
-              note: normalizeText(getTags(source, "note")[0] || ""),
-              bpm: Math.max(55, Math.min(140, Number(getTags(source, "bpm")[0]) || 88)),
-              preset: Number(getTags(source, "preset")[0]) || 0,
-              audio: audioRaw ? sanitizeUrl(audioRaw) : "",
-              links: getTags(source, "link").map((raw) => parseLinkValue(raw)).filter((l) => l.href !== "#"),
-            };
-          }
-
-          let tracks = [];
-          let activeIdx = 0;
-          let isPlaying = false;
-          let wheelAngle = 0;
-          let elapsedSec = 0;
-          let lastFrame = performance.now();
-          let htmlAudio = null;
-
-          /* Lightweight Web Audio API Engine (subtle mechanical click + warm lo-fi synth fallback) */
-          let audioCtx = null;
-          let synthTimer = null;
-          let synthStep = 0;
-          const CHORD_PRESETS = [
+          const CHORDS = [
             [[293.66, 349.23, 440.0, 523.25], [220.0, 261.63, 329.63, 392.0], [233.08, 293.66, 349.23, 440.0], [196.0, 246.94, 293.66, 392.0]],
             [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 440.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 349.23]],
             [[246.94, 293.66, 369.99, 440.0], [196.0, 246.94, 293.66, 369.99], [220.0, 277.18, 329.63, 415.3], [164.81, 196.0, 246.94, 329.63]],
@@ -1884,364 +1744,152 @@
             [[261.63, 311.13, 392.0, 466.16], [233.08, 293.66, 349.23, 440.0], [207.65, 261.63, 311.13, 392.0], [196.0, 246.94, 293.66, 349.23]],
           ];
 
-          function ensureAudioCtx() {
-            if (!audioCtx) {
-              const Ctx = window.AudioContext || window.webkitAudioContext;
-              if (Ctx) audioCtx = new Ctx();
+          let idx = 0, playing = false, elapsed = 0, lastFrame = performance.now();
+          let ctx = null, timer = null, step = 0;
+
+          function getCtx() {
+            if (!ctx) {
+              const C = window.AudioContext || window.webkitAudioContext;
+              if (C) ctx = new C();
             }
-            if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-            return audioCtx;
+            if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+            return ctx;
           }
 
-          function playWheelTick() {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(920, now);
-            osc.frequency.exponentialRampToValueAtTime(240, now + 0.024);
-            gain.gain.setValueAtTime(0.045, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.028);
+          function clickTick() {
+            const c = getCtx();
+            if (!c) return;
+            const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(1100, t);
+            o.frequency.exponentialRampToValueAtTime(280, t + 0.018);
+            g.gain.setValueAtTime(0.035, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+            o.connect(g); g.connect(c.destination);
+            o.start(t); o.stop(t + 0.022);
           }
 
-          function stopSynth() {
-            if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-            if (htmlAudio) { htmlAudio.pause(); }
-          }
-
-          function playSynthBar(track) {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            const bank = CHORD_PRESETS[track.preset % CHORD_PRESETS.length];
-            const chord = bank[synthStep % bank.length];
-            synthStep++;
-            const now = ctx.currentTime;
-            const beatSec = 60 / (track.bpm || 84);
-            const dur = beatSec * 3.6;
-
-            chord.forEach((freq, i) => {
-              const osc = ctx.createOscillator();
-              const filter = ctx.createBiquadFilter();
-              const gain = ctx.createGain();
-              osc.type = i === 0 ? "sine" : "triangle";
-              osc.frequency.setValueAtTime(freq * (i === 0 ? 0.5 : 1), now);
-              filter.type = "lowpass";
-              filter.frequency.setValueAtTime(1100, now);
-              filter.frequency.exponentialRampToValueAtTime(420, now + dur);
-              gain.gain.setValueAtTime(0.0001, now);
-              gain.gain.linearRampToValueAtTime(i === 0 ? 0.045 : 0.024, now + 0.08);
-              gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-              osc.connect(filter);
-              filter.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start(now + i * 0.025);
-              osc.stop(now + dur + 0.06);
+          function playBar(track) {
+            const c = getCtx();
+            if (!c) return;
+            const chord = CHORDS[track.preset % CHORDS.length][step++ % 4];
+            const t = c.currentTime, dur = (60 / track.bpm) * 3.6;
+            chord.forEach((f, i) => {
+              const o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+              o.type = i === 0 ? "sine" : "triangle";
+              o.frequency.setValueAtTime(f * (i === 0 ? 0.5 : 1), t);
+              flt.type = "lowpass";
+              flt.frequency.setValueAtTime(1050, t);
+              flt.frequency.exponentialRampToValueAtTime(420, t + dur);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(i === 0 ? 0.042 : 0.022, t + 0.07);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+              o.connect(flt); flt.connect(g); g.connect(c.destination);
+              o.start(t + i * 0.025); o.stop(t + dur + 0.05);
             });
           }
 
-          function startPlayback() {
-            const track = tracks[activeIdx];
-            if (!track) return;
-            stopSynth();
-            isPlaying = true;
-            musicSection.classList.add("is-playing");
-            if (statePill) statePill.textContent = "playing";
-            if (track.audio && track.audio !== "#") {
-              if (!htmlAudio) htmlAudio = new Audio();
-              if (htmlAudio.src !== new URL(track.audio, window.location.href).href) {
-                htmlAudio.src = track.audio;
-              }
-              htmlAudio.currentTime = elapsedSec;
-              htmlAudio.play().catch(() => {});
-              htmlAudio.onended = () => stepTrack(1, true);
-            } else {
-              synthStep = 0;
-              playSynthBar(track);
-              const barMs = (60 / (track.bpm || 84)) * 4000;
-              synthTimer = window.setInterval(() => {
-                if (isPlaying) playSynthBar(tracks[activeIdx]);
-              }, barMs);
-            }
+          function render() {
+            const tr = TRACKS[idx];
+            if (titleEl) titleEl.textContent = tr.title;
+            if (artistEl) artistEl.textContent = tr.artist;
+            if (trackNum) trackNum.textContent = `${idx + 1}/${TRACKS.length}`;
+            if (statusIcon) statusIcon.textContent = playing ? "▶" : "❚❚";
+            ipod.classList.toggle("is-playing", playing);
+            wheel.setAttribute("aria-valuenow", String(idx + 1));
+            const pct = Math.min(100, (elapsed / tr.dur) * 100);
+            if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
+            if (progressEl) progressEl.setAttribute("aria-valuenow", String(Math.round(pct)));
           }
 
-          function pausePlayback() {
-            isPlaying = false;
-            stopSynth();
-            musicSection.classList.remove("is-playing");
-            if (statePill) statePill.textContent = "paused";
+          function start() {
+            if (timer) clearInterval(timer);
+            playing = true;
+            step = 0;
+            playBar(TRACKS[idx]);
+            timer = window.setInterval(() => { if (playing) playBar(TRACKS[idx]); }, (60 / TRACKS[idx].bpm) * 4000);
+            render();
           }
 
-          function togglePlayback() {
-            if (isPlaying) pausePlayback();
-            else startPlayback();
+          function pause() {
+            playing = false;
+            if (timer) { clearInterval(timer); timer = null; }
+            render();
           }
 
-          function buildCardHTML(track, idx, offset) {
-            const totalSec = parseDurationSec(track.duration);
-            const pct = offset === 0 ? Math.min(100, (elapsedSec / totalSec) * 100) : 0;
-            const linksHtml = track.links.length
-              ? `<div class="music-card-links">${track.links.map((l) => `<a class="project-link-btn" href="${escapeHTML(l.href)}" target="_blank" rel="noopener"><span>${escapeHTML(l.label)} ↗</span></a>`).join("")}</div>`
-              : "";
-            return `<article class="music-card" data-offset="${offset}" data-index="${idx}">
-              <div class="music-card-top">
-                <span class="music-card-idx">${String(idx + 1).padStart(2, "0")}</span>
-                <span class="music-card-mood">${escapeHTML(track.mood)}</span>
-                <div class="music-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="music-card-body">
-                <h3 class="music-card-title">${escapeHTML(track.title)}</h3>
-                <p class="music-card-artist">${escapeHTML(track.artist)} — ${escapeHTML(track.album)}</p>
-                ${track.note ? `<p class="music-card-note">${escapeHTML(track.note)}</p>` : ""}
-              </div>
-              <div class="music-card-bottom">
-                <div class="music-progress-wrap" data-seek="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}">
-                  <div class="music-progress-bar" style="width:${pct.toFixed(1)}%"></div>
-                </div>
-                <div class="music-time-row">
-                  <span class="music-elapsed">${offset === 0 ? formatTime(elapsedSec) : "00:00"}</span>
-                  <span class="music-duration">${escapeHTML(track.duration)}</span>
-                </div>
-                ${linksHtml}
-              </div>
-            </article>`;
+          function toggle() { playing ? pause() : start(); }
+
+          function changeTrack(delta) {
+            idx = (idx + delta + TRACKS.length) % TRACKS.length;
+            elapsed = 0;
+            clickTick();
+            if (playing) start();
+            else render();
           }
 
-          function renderDeck() {
-            if (!tracks.length) return;
-            const count = tracks.length;
-            const visibleCount = Math.min(3, count);
-            const html = [];
-            for (let offset = visibleCount - 1; offset >= 0; offset--) {
-              const idx = (activeIdx + offset) % count;
-              html.push(buildCardHTML(tracks[idx], idx, offset));
-            }
-            deckEl.innerHTML = html.join("");
-            if (dockTitleEl && tracks[activeIdx]) dockTitleEl.textContent = tracks[activeIdx].title;
-            if (dockMetaEl && tracks[activeIdx]) dockMetaEl.textContent = tracks[activeIdx].mood;
-            if (currentEl) currentEl.textContent = String(activeIdx + 1).padStart(2, "0");
-            if (totalEl) totalEl.textContent = String(count).padStart(2, "0");
-            wheelEl.setAttribute("aria-valuemax", String(count));
-            wheelEl.setAttribute("aria-valuenow", String(activeIdx + 1));
+          if (centerBtn) centerBtn.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+          if (playBottom) playBottom.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+          if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); changeTrack(-1); });
+          if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); changeTrack(1); });
+          if (menuBtn) menuBtn.addEventListener("click", (e) => { e.stopPropagation(); changeTrack(1); });
 
-            if (dotsEl) {
-              dotsEl.innerHTML = tracks.map((_, i) =>
-                `<button class="music-dot${i === activeIdx ? " active" : ""}" type="button" aria-label="Track ${i + 1}" data-track-idx="${i}"></button>`
-              ).join("");
-              dotsEl.querySelectorAll(".music-dot").forEach((d) => {
-                d.addEventListener("click", () => {
-                  const target = Number(d.dataset.trackIdx);
-                  if (target === activeIdx) return;
-                  const dir = target > activeIdx ? 1 : -1;
-                  activeIdx = target;
-                  elapsedSec = 0;
-                  wheelAngle += dir * 48;
-                  applyWheelRotation();
-                  playWheelTick();
-                  renderDeck();
-                  if (isPlaying) startPlayback();
-                });
-              });
-            }
-
-            // Clicking a peeking card behind the active card flicks to it
-            deckEl.querySelectorAll('.music-card[data-offset="1"], .music-card[data-offset="2"]').forEach((c) => {
-              c.addEventListener("click", () => stepTrack(1, true));
+          if (progressEl) {
+            progressEl.addEventListener("click", (e) => {
+              const r = progressEl.getBoundingClientRect();
+              elapsed = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * TRACKS[idx].dur;
+              render();
             });
-
-            // Progress bar seek on active card
-            const seekEl = deckEl.querySelector('.music-card[data-offset="0"] .music-progress-wrap');
-            if (seekEl) {
-              seekEl.addEventListener("click", (e) => {
-                e.stopPropagation();
-                const rect = seekEl.getBoundingClientRect();
-                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                const totalSec = parseDurationSec(tracks[activeIdx].duration);
-                elapsedSec = ratio * totalSec;
-                if (htmlAudio && !Number.isNaN(htmlAudio.duration)) {
-                  htmlAudio.currentTime = ratio * htmlAudio.duration;
-                }
-                updateProgressUI();
-              });
-            }
-
-            attachCardFlick();
           }
 
-          function updateProgressUI() {
-            const activeCard = deckEl.querySelector('.music-card[data-offset="0"]');
-            if (!activeCard || !tracks[activeIdx]) return;
-            const totalSec = parseDurationSec(tracks[activeIdx].duration);
-            const pct = Math.min(100, (elapsedSec / totalSec) * 100);
-            const bar = activeCard.querySelector(".music-progress-bar");
-            const el = activeCard.querySelector(".music-elapsed");
-            if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-            if (el) el.textContent = formatTime(elapsedSec);
-          }
-
-          function applyWheelRotation() {
-            rotorEl.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
-          }
-
-          function stepTrack(delta, spinWheel) {
-            if (!tracks.length) return;
-            activeIdx = (activeIdx + delta + tracks.length) % tracks.length;
-            elapsedSec = 0;
-            if (spinWheel) {
-              wheelAngle += delta * 52;
-              applyWheelRotation();
-            }
-            playWheelTick();
-            renderDeck();
-            if (isPlaying) startPlayback();
-          }
-
-          /* ── FLICK GESTURE ON TOP CARD ── */
-          function attachCardFlick() {
-            const topCard = deckEl.querySelector('.music-card[data-offset="0"]');
-            if (!topCard) return;
-            let dragging = false, startX = 0, startY = 0, dx = 0, pointerId = null;
-
-            topCard.addEventListener("pointerdown", (e) => {
-              if (e.target.closest("a, button, .music-progress-wrap")) return;
-              dragging = true;
-              pointerId = e.pointerId;
-              startX = e.clientX;
-              startY = e.clientY;
-              dx = 0;
-              topCard.classList.add("is-dragging");
-              try { topCard.setPointerCapture(pointerId); } catch {}
-            });
-
-            topCard.addEventListener("pointermove", (e) => {
-              if (!dragging || e.pointerId !== pointerId) return;
-              dx = e.clientX - startX;
-              const dy = e.clientY - startY;
-              if (Math.abs(dx) < 6 && Math.abs(dy) > 12) return;
-              const rot = Math.max(-14, Math.min(14, dx * 0.06));
-              topCard.style.transform = `translate3d(${dx}px, ${Math.min(20, Math.abs(dx) * 0.08)}px, 0) rotate(${rot}deg)`;
-              topCard.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 360));
-            });
-
-            function finishDrag() {
-              if (!dragging) return;
-              dragging = false;
-              topCard.classList.remove("is-dragging");
-              if (Math.abs(dx) > 68) {
-                const dir = dx < 0 ? 1 : -1;
-                topCard.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
-                topCard.style.transform = `translate3d(${dx < 0 ? -360 : 360}px, 18px, 0) rotate(${dx < 0 ? -16 : 16}deg)`;
-                topCard.style.opacity = "0";
-                window.setTimeout(() => stepTrack(dir, true), 190);
-              } else {
-                topCard.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease";
-                topCard.style.transform = "";
-                topCard.style.opacity = "";
-              }
-            }
-            topCard.addEventListener("pointerup", finishDrag);
-            topCard.addEventListener("pointercancel", finishDrag);
-          }
-
-          /* ── CIRCULAR SPIN / SCRUB ON DISCO WHEEL ── */
-          let wheelDragging = false, lastAngle = 0, accumDelta = 0;
-          function getPointerAngle(e) {
-            const r = wheelEl.getBoundingClientRect();
+          /* Classic iPod click-wheel circular spin gesture */
+          let spinning = false, prevAng = 0, accum = 0;
+          function ang(e) {
+            const r = wheel.getBoundingClientRect();
             return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
           }
-          wheelEl.addEventListener("pointerdown", (e) => {
-            if (e.target.closest("#music-play-btn")) return;
-            wheelDragging = true;
-            lastAngle = getPointerAngle(e);
-            accumDelta = 0;
-            wheelEl.classList.add("is-scrubbing");
-            try { wheelEl.setPointerCapture(e.pointerId); } catch {}
+          wheel.addEventListener("pointerdown", (e) => {
+            if (e.target.closest("button")) return;
+            spinning = true; prevAng = ang(e); accum = 0;
+            try { wheel.setPointerCapture(e.pointerId); } catch {}
           });
-          wheelEl.addEventListener("pointermove", (e) => {
-            if (!wheelDragging) return;
-            const cur = getPointerAngle(e);
-            let diff = cur - lastAngle;
-            if (diff > 180) diff -= 360;
-            if (diff < -180) diff += 360;
-            lastAngle = cur;
-            wheelAngle += diff;
-            accumDelta += diff;
-            applyWheelRotation();
-            if (Math.abs(accumDelta) >= 36) {
-              const dir = accumDelta > 0 ? 1 : -1;
-              accumDelta = 0;
-              stepTrack(dir, false);
+          wheel.addEventListener("pointermove", (e) => {
+            if (!spinning) return;
+            const cur = ang(e);
+            let d = cur - prevAng;
+            if (d > 180) d -= 360;
+            if (d < -180) d += 360;
+            prevAng = cur; accum += d;
+            if (Math.abs(accum) >= 42) {
+              const dir = accum > 0 ? 1 : -1;
+              accum = 0;
+              changeTrack(dir);
             }
           });
-          function endWheelDrag() {
-            wheelDragging = false;
-            wheelEl.classList.remove("is-scrubbing");
-          }
-          wheelEl.addEventListener("pointerup", endWheelDrag);
-          wheelEl.addEventListener("pointercancel", endWheelDrag);
+          wheel.addEventListener("pointerup", () => { spinning = false; });
+          wheel.addEventListener("pointercancel", () => { spinning = false; });
 
-          // Scroll wheel over disc flicks tracks too
-          let wheelScrollCooldown = 0;
-          wheelEl.addEventListener("wheel", (e) => {
+          let wheelCd = 0;
+          wheel.addEventListener("wheel", (e) => {
             e.preventDefault();
             const now = performance.now();
-            wheelAngle += e.deltaY * 0.25;
-            applyWheelRotation();
-            if (now - wheelScrollCooldown > 240 && Math.abs(e.deltaY) > 10) {
-              wheelScrollCooldown = now;
-              stepTrack(e.deltaY > 0 ? 1 : -1, false);
+            if (now - wheelCd > 220 && Math.abs(e.deltaY) > 10) {
+              wheelCd = now;
+              changeTrack(e.deltaY > 0 ? 1 : -1);
             }
           }, { passive: false });
 
-          wheelEl.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); stepTrack(1, true); }
-            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); stepTrack(-1, true); }
-            else if (e.key === " ") { e.preventDefault(); togglePlayback(); }
-          });
-
-          if (playBtn) playBtn.addEventListener("click", (e) => { e.stopPropagation(); togglePlayback(); });
-          if (prevBtn) prevBtn.addEventListener("click", () => stepTrack(-1, true));
-          if (nextBtn) nextBtn.addEventListener("click", () => stepTrack(1, true));
-
-          /* Animation loop: smooth vinyl spin + progress advance while playing */
-          function tick(now) {
+          function loop(now) {
             const dt = Math.min(0.1, (now - lastFrame) / 1000);
             lastFrame = now;
-            if (isPlaying && tracks[activeIdx]) {
-              if (!wheelDragging) {
-                wheelAngle = (wheelAngle + dt * 28) % 360000;
-                applyWheelRotation();
-              }
-              if (htmlAudio && !htmlAudio.paused && !Number.isNaN(htmlAudio.duration) && htmlAudio.duration > 0) {
-                elapsedSec = htmlAudio.currentTime;
-              } else {
-                const totalSec = parseDurationSec(tracks[activeIdx].duration);
-                elapsedSec += dt;
-                if (elapsedSec >= totalSec) {
-                  stepTrack(1, true);
-                }
-              }
-              updateProgressUI();
+            if (playing) {
+              elapsed += dt;
+              if (elapsed >= TRACKS[idx].dur) changeTrack(1);
+              else if (progressFill) progressFill.style.width = `${Math.min(100, (elapsed / TRACKS[idx].dur) * 100).toFixed(1)}%`;
             }
-            requestAnimationFrame(tick);
+            requestAnimationFrame(loop);
           }
-          requestAnimationFrame(tick);
-
-          async function loadMusicTracks() {
-            try {
-              const loaded = await loadManifestEntries("music/index.txt", "music", parseMusicFile);
-              tracks = loaded.length ? loaded : FALLBACK_TRACKS;
-            } catch {
-              tracks = FALLBACK_TRACKS;
-            }
-            renderDeck();
-          }
-          loadMusicTracks();
+          render();
+          requestAnimationFrame(loop);
         })();
       })();
     </script>
