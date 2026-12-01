@@ -61,42 +61,6 @@
         padding-bottom: 52px !important;
         gap: 32px !important;
       }
-      .scroll-hint {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 10px !important;
-        position: absolute !important;
-        bottom: 32px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        font-family: var(--font-mono) !important;
-        font-size: 0.58rem !important;
-        letter-spacing: 0.22em !important;
-        color: var(--c4) !important;
-        text-transform: lowercase !important;
-        opacity: 0 !important;
-        transition: opacity 0.6s ease 1.2s !important;
-        pointer-events: none !important;
-        white-space: nowrap !important;
-        z-index: 2 !important;
-      }
-      .scroll-hint.visible { opacity: 1 !important; }
-      .scroll-hint::after {
-        content: "" !important;
-        display: block !important;
-        width: 1px !important;
-        height: 44px !important;
-        background: var(--c5) !important;
-        transform-origin: top !important;
-        animation: scrollLine 2s cubic-bezier(0.22,1,0.36,1) infinite !important;
-      }
-      @keyframes scrollLine {
-        0%   { transform: scaleY(0); opacity: 0; }
-        20%  { opacity: 1; }
-        50%  { transform: scaleY(1); opacity: 1; }
-        100% { transform: scaleY(1) translateY(14px); opacity: 0; }
-      }
 
       /* ── EXPERIENCE CARD COLOR ACCENT ── */
       .experience-card[style*="--xp-color"] {
@@ -440,9 +404,6 @@
           align-items: center !important;
           gap: 20px !important;
         }
-        .scroll-hint {
-          bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
-        }
         #projects.projects-section {
           padding: var(--section-pad-top) 20px var(--section-pad-bottom) !important;
         }
@@ -587,7 +548,6 @@
 
     <!-- HERO -->
     <section class="hero" id="hero">
-      <canvas id="hero-rain" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
       <div class="content">
         <h1 class="name" id="hero-name"></h1>
         <div class="hero-roles" id="hero-roles"></div>
@@ -628,7 +588,6 @@
           </div>
         </div>
       </div>
-      <div class="scroll-hint" id="scroll-hint">scroll down</div>
     </section>
 
     <!-- ABOUT -->
@@ -935,7 +894,6 @@
               heroCarouselEl.classList.add("visible");
             }
           }
-          document.getElementById("scroll-hint")?.classList.add("visible");
           startHeroTyping();
         }
 
@@ -1724,43 +1682,6 @@
         }, { passive: false });
         drawCanvas.addEventListener("touchend", () => { isDrawing = false; });
         drawCanvas.addEventListener("touchcancel", () => { isDrawing = false; });
-
-        /* HERO RAIN */
-        (() => {
-          const rc = document.getElementById("hero-rain");
-          const hero = document.getElementById("hero");
-          if (!rc || !hero) return;
-          const rx = rc.getContext("2d");
-          function resizeHeroRain() { rc.width = hero.offsetWidth; rc.height = hero.offsetHeight; }
-          resizeHeroRain();
-          window.addEventListener("resize", resizeHeroRain);
-          const dropCount = isTouch ? 22 : 56;
-          const drops = Array.from({ length: dropCount }, () => ({
-            x: Math.random(), y: Math.random(),
-            speed: 0.0019 + Math.random() * 0.0028,
-            len: 0.028 + Math.random() * 0.055,
-            op: 0.11 + Math.random() * 0.14,
-            w: 0.55 + Math.random() * 0.5,
-          }));
-          function loopHeroRain() {
-            const W = rc.width, H = rc.height;
-            rx.clearRect(0, 0, W, H);
-            const rgb = isDarkTheme() ? "200,200,200" : "80,72,65";
-            drops.forEach((d) => {
-              d.y += d.speed;
-              if (d.y - d.len > 1) { d.y = -d.len; d.x = Math.random(); }
-              const x = d.x * W, y0 = (d.y - d.len) * H, y1 = d.y * H;
-              const g = rx.createLinearGradient(x, y0, x, y1);
-              g.addColorStop(0, `rgba(${rgb},0)`);
-              g.addColorStop(0.45, `rgba(${rgb},${d.op})`);
-              g.addColorStop(1, `rgba(${rgb},0)`);
-              rx.beginPath(); rx.moveTo(x, y0); rx.lineTo(x, y1);
-              rx.strokeStyle = g; rx.lineWidth = d.w; rx.stroke();
-            });
-            requestAnimationFrame(loopHeroRain);
-          }
-          requestAnimationFrame(loopHeroRain);
-        })();
 
         /* CURSOR TRAIL — desktop only */
         if (!isTouch) {
