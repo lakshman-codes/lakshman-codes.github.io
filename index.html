@@ -528,17 +528,6 @@
           </span>
           <span class="nav-label">/ projects</span>
         </a>
-        <a class="nav-item" href="#music" data-section="music">
-          <span class="nav-tick"></span>
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="8.5" />
-              <circle cx="12" cy="12" r="2.2" />
-              <path d="M12 3.5v3" />
-            </svg>
-          </span>
-          <span class="nav-label">◎ music</span>
-        </a>
         <a class="nav-item" href="#contact" data-section="contact">
           <span class="nav-tick"></span>
           <span class="nav-icon" aria-hidden="true">
@@ -707,97 +696,6 @@
       </div>
     </section>
 
-    <!-- MUSIC -->
-    <section class="music-section" id="music">
-      <div class="music-inner">
-        <p class="sec-label">// listening</p>
-        <div class="music-head">
-          <h2 class="sec-heading">on rotation.</h2>
-          <p class="music-note">
-            <span class="music-note-label">disc deck</span>
-            <span>
-              spin the line-drawn wheel or flick through the track cards to browse what i listen to while building.
-            </span>
-          </p>
-        </div>
-
-        <div class="music-stage">
-          <!-- LINE-DRAWN DISCO WHEEL -->
-          <div class="music-wheel-col">
-            <div class="music-wheel-wrap" id="music-wheel" role="slider" aria-label="Spin disc wheel to change track" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="0">
-              <svg class="music-wheel-svg" viewBox="0 0 320 320" aria-hidden="true">
-                <!-- Static outer architectural ring & 12-point compass ticks -->
-                <circle cx="160" cy="160" r="152" class="mw-stroke-faint" />
-                <circle cx="160" cy="160" r="144" class="mw-stroke-mid" stroke-dasharray="2 6" />
-                <g class="mw-outer-ticks" id="music-outer-ticks"></g>
-                <!-- Top index marker -->
-                <path d="M160 4 L164 13 L156 13 Z" class="mw-fill-strong" />
-
-                <!-- Rotating line-drawn disco/vinyl disc -->
-                <g id="music-wheel-rotor" class="mw-rotor">
-                  <circle cx="160" cy="160" r="130" class="mw-stroke-strong" />
-                  <circle cx="160" cy="160" r="118" class="mw-stroke-faint" />
-                  <circle cx="160" cy="160" r="104" class="mw-stroke-mid" stroke-dasharray="36 10 14 8" />
-                  <circle cx="160" cy="160" r="90" class="mw-stroke-faint" />
-                  <circle cx="160" cy="160" r="76" class="mw-stroke-mid" stroke-dasharray="22 14" />
-                  <circle cx="160" cy="160" r="62" class="mw-stroke-faint" />
-                  <!-- Geometric disco facet lines (populated cleanly by JS) -->
-                  <g id="music-disco-facets"></g>
-                  <!-- Inner label ring -->
-                  <circle cx="160" cy="160" r="48" class="mw-stroke-strong" />
-                  <circle cx="160" cy="160" r="41" class="mw-stroke-faint" stroke-dasharray="3 4" />
-                  <!-- Orientation dot on inner ring -->
-                  <circle cx="160" cy="119" r="2.6" class="mw-fill-strong" />
-                  <line x1="160" y1="30" x2="160" y2="44" class="mw-stroke-strong" />
-                </g>
-
-                <!-- Line-drawn pivoting tonearm -->
-                <g id="music-tonearm" class="mw-tonearm">
-                  <circle cx="278" cy="54" r="12" class="mw-stroke-strong mw-fill-bg" />
-                  <circle cx="278" cy="54" r="4" class="mw-stroke-mid" />
-                  <path d="M278 66 L264 152 L242 184" class="mw-stroke-strong" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                  <rect x="234" y="180" width="12" height="20" rx="1.5" transform="rotate(34 240 190)" class="mw-stroke-strong mw-fill-bg" />
-                </g>
-              </svg>
-
-              <!-- Center Play/Pause button -->
-              <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Play or pause track">
-                <svg class="mw-icon-play" viewBox="0 0 24 24" aria-hidden="true">
-                  <polygon points="8,5 19,12 8,19" />
-                </svg>
-                <svg class="mw-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="8" y1="5" x2="8" y2="19" />
-                  <line x1="16" y1="5" x2="16" y2="19" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="music-wheel-controls">
-              <button class="music-step-btn" id="music-prev-btn" type="button" aria-label="Previous track">
-                <span>&larr; prev</span>
-              </button>
-              <div class="music-counter">
-                <span id="music-current">01</span> / <span id="music-total">05</span>
-              </div>
-              <button class="music-step-btn" id="music-next-btn" type="button" aria-label="Next track">
-                <span>next &rarr;</span>
-              </button>
-            </div>
-            <p class="music-wheel-hint">spin wheel · scroll · or flick cards</p>
-          </div>
-
-          <!-- FLICKABLE CARD DECK -->
-          <div class="music-deck-col">
-            <div class="music-deck" id="music-deck" aria-live="polite"></div>
-            <div class="music-deck-footer">
-              <div class="music-dots" id="music-dots"></div>
-              <span class="music-state-pill" id="music-state-pill">paused</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section class="contact-section" id="contact">
       <div class="contact-inner">
@@ -922,6 +820,64 @@
     <button id="next-section-btn" type="button"><span>next</span></button>
     <button id="clear-btn" type="button"><span>clear canvas</span></button>
 
+    <!-- FLOATING BOTTOM-RIGHT LINE-DRAWN DISCO PLAYER -->
+    <aside class="music-dock" id="music-dock" aria-label="Mini music player">
+      <div class="music-popover" id="music-popover" aria-hidden="true">
+        <div class="music-popover-head">
+          <span class="music-popover-kicker">// rotation · flick cards</span>
+          <span class="music-counter"><span id="music-current">01</span> / <span id="music-total">05</span></span>
+        </div>
+        <div class="music-deck" id="music-deck" aria-live="polite"></div>
+        <div class="music-deck-footer">
+          <div class="music-dots" id="music-dots"></div>
+          <span class="music-state-pill" id="music-state-pill">paused</span>
+        </div>
+      </div>
+
+      <div class="music-dock-bar">
+        <div class="music-wheel-wrap" id="music-wheel" role="slider" aria-label="Spin disc wheel to change track or click center to play" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="0">
+          <svg class="music-wheel-svg" viewBox="0 0 320 320" aria-hidden="true">
+            <circle cx="160" cy="160" r="152" class="mw-stroke-faint" />
+            <g class="mw-outer-ticks" id="music-outer-ticks"></g>
+            <g id="music-wheel-rotor" class="mw-rotor">
+              <circle cx="160" cy="160" r="134" class="mw-stroke-strong" />
+              <circle cx="160" cy="160" r="108" class="mw-stroke-mid" stroke-dasharray="34 12 14 10" />
+              <circle cx="160" cy="160" r="82" class="mw-stroke-faint" stroke-dasharray="20 14" />
+              <g id="music-disco-facets"></g>
+              <circle cx="160" cy="160" r="52" class="mw-stroke-strong" />
+              <circle cx="160" cy="116" r="3.5" class="mw-fill-strong" />
+            </g>
+            <g id="music-tonearm" class="mw-tonearm">
+              <circle cx="278" cy="54" r="12" class="mw-stroke-strong mw-fill-bg" />
+              <path d="M278 66 L262 152 L240 184" class="mw-stroke-strong" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Play or pause track">
+            <svg class="mw-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="8,5 19,12 8,19" />
+            </svg>
+            <svg class="mw-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="8" y1="5" x2="8" y2="19" />
+              <line x1="16" y1="5" x2="16" y2="19" />
+            </svg>
+          </button>
+        </div>
+
+        <button class="music-dock-info" id="music-dock-toggle" type="button" aria-expanded="false" aria-controls="music-popover" title="Flick through tracks">
+          <span class="music-dock-title" id="music-dock-title">Midnight Compile</span>
+          <span class="music-dock-sub">
+            <span id="music-dock-meta">lo-fi · 84 bpm</span>
+            <span class="music-eq music-eq-mini" aria-hidden="true"><span></span><span></span><span></span></span>
+          </span>
+        </button>
+
+        <div class="music-dock-actions">
+          <button class="music-mini-btn" id="music-prev-btn" type="button" aria-label="Previous track">&lsaquo;</button>
+          <button class="music-mini-btn" id="music-next-btn" type="button" aria-label="Next track">&rsaquo;</button>
+        </div>
+      </div>
+    </aside>
+
     <script>
       (() => {
         /* ── DEVICE DETECTION ── */
@@ -1043,7 +999,7 @@
 
         /* NAV + SCROLL SPY */
         const navItems = document.querySelectorAll(".nav-item");
-        const sectionIds = ["hero", "about", "experience", "projects", "music", "contact"];
+        const sectionIds = ["hero", "about", "experience", "projects", "contact"];
         let sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
         let activeSectionId = "";
         let navLabelTimer = null;
@@ -1788,9 +1744,13 @@
           requestAnimationFrame(draw);
         }
 
-        /* ── LINE-DRAWN DISCO WHEEL MUSIC PLAYER ── */
+        /* ── FLOATING BOTTOM-RIGHT LINE-DRAWN DISCO PLAYER ── */
         (function initMusicPlayer() {
-          const musicSection = document.getElementById("music");
+          const musicSection = document.getElementById("music-dock");
+          const popoverEl = document.getElementById("music-popover");
+          const dockToggleBtn = document.getElementById("music-dock-toggle");
+          const dockTitleEl = document.getElementById("music-dock-title");
+          const dockMetaEl = document.getElementById("music-dock-meta");
           const wheelEl = document.getElementById("music-wheel");
           const rotorEl = document.getElementById("music-wheel-rotor");
           const ticksGroup = document.getElementById("music-outer-ticks");
@@ -1804,6 +1764,24 @@
           const totalEl = document.getElementById("music-total");
           const statePill = document.getElementById("music-state-pill");
           if (!musicSection || !wheelEl || !rotorEl || !deckEl) return;
+
+          function setPopoverOpen(open) {
+            if (!popoverEl || !dockToggleBtn) return;
+            musicSection.classList.toggle("is-open", open);
+            popoverEl.setAttribute("aria-hidden", open ? "false" : "true");
+            dockToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          }
+          if (dockToggleBtn) {
+            dockToggleBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              setPopoverOpen(!musicSection.classList.contains("is-open"));
+            });
+          }
+          document.addEventListener("click", (e) => {
+            if (musicSection.classList.contains("is-open") && !musicSection.contains(e.target)) {
+              setPopoverOpen(false);
+            }
+          });
 
           const SVG_NS = "http://www.w3.org/2000/svg";
           // Populate 36 architectural perimeter ticks
@@ -2044,6 +2022,8 @@
               html.push(buildCardHTML(tracks[idx], idx, offset));
             }
             deckEl.innerHTML = html.join("");
+            if (dockTitleEl && tracks[activeIdx]) dockTitleEl.textContent = tracks[activeIdx].title;
+            if (dockMetaEl && tracks[activeIdx]) dockMetaEl.textContent = tracks[activeIdx].mood;
             if (currentEl) currentEl.textContent = String(activeIdx + 1).padStart(2, "0");
             if (totalEl) totalEl.textContent = String(count).padStart(2, "0");
             wheelEl.setAttribute("aria-valuemax", String(count));
