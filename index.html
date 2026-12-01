@@ -454,18 +454,67 @@
       /* ── MOBILE & TABLET OVERRIDES FOR INLINE LAYOUT RULES ── */
       @media (max-width: 900px) {
         .hero {
-          padding: 76px 20px 104px !important;
+          padding: 72px 20px 96px !important;
           align-items: center !important;
-          gap: 20px !important;
+          gap: 18px !important;
         }
         #projects.projects-section {
-          padding: var(--section-pad-top) 20px var(--section-pad-bottom) !important;
+          padding: var(--section-pad-top) 16px var(--section-pad-bottom) !important;
         }
         #projects .projects-layout {
-          max-width: min(100%, 92vw) !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          gap: 24px !important;
         }
-        #projects .projects-filter-btn,
+        #projects .projects-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        #projects .projects-filters {
+          width: 100%;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          gap: 14px;
+          padding-bottom: 4px;
+        }
+        #projects .projects-filters::-webkit-scrollbar {
+          display: none;
+        }
+        #projects .projects-filter-btn {
+          white-space: nowrap;
+          flex-shrink: 0;
+          min-height: 36px;
+          padding: 6px 2px;
+          font-size: 0.84rem;
+          cursor: pointer;
+        }
+        #projects .proj-title-row {
+          flex-wrap: wrap;
+          gap: 6px 12px;
+        }
+        #projects .proj-preview-card {
+          max-width: 100%;
+          width: 100%;
+          cursor: pointer;
+        }
+        #projects .proj-preview-media {
+          aspect-ratio: auto;
+        }
+        #projects .proj-preview-media img {
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+        }
+        #projects .proj-links {
+          gap: 12px 18px;
+        }
         #projects .proj-link {
+          display: inline-flex;
+          align-items: center;
+          min-height: 36px;
           cursor: pointer;
         }
       }
