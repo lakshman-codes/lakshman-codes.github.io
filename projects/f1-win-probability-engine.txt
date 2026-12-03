@@ -1,5 +1,5 @@
 <main>f1 win-probability engine</main>
-<text>Leak-free Formula 1 race predictor powered by LightGBM, Elo ratings, weather data, and live RSS news to output calibrated post-qualifying win probabilities.</text>
+<text>Formula 1 race predictor powered by LightGBM, Elo ratings, weather data, and live RSS news to output calibrated post-qualifying win probabilities.</text>
 <tag>python</tag>
 <tag>lightgbm</tag>
 <tag>scikit-learn</tag>
@@ -7,6 +7,6 @@
 <status>ml engine</status>
 <year>2026</year>
 <featured>true</featured>
-<image>projects/assets/f1-engine.png</image>
+<image>projects/assets/f1-engine-v2.png</image>
 <link>github | https://github.com/LaxExe/f1-win-probability-engine</link>
 <link>simulator | https://laxexe.github.io/f1-win-probability-engine/</link>

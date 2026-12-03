@@ -1,5 +1,5 @@
 <main>highlights</main>
-<text>Social habit and streak tracker where you log daily wins, share progress with friends, and stay consistent with an algorithmic motivation loop.</text>
+<text>Social network with algorithms that make your days more meaningful with friends.</text>
 <tag>next.js</tag>
 <tag>typescript</tag>
 <tag>supabase</tag>
