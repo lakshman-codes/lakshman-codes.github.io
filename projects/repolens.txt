@@ -1,0 +1,13 @@
+<main>repo-lens</main>
+<text>Commit-pinned code Q&A and retrieval engine for public GitHub repositories. Combines tree-sitter AST chunking, pgvector + identifier-split full-text search with Reciprocal Rank Fusion, a read-only agent loop, and code-verified line citations.</text>
+<tag>python</tag>
+<tag>rag</tag>
+<tag>llm</tag>
+<tag>postgres</tag>
+<tag>next.js</tag>
+<status>web app</status>
+<year>2026</year>
+<featured>true</featured>
+<image>projects/assets/repolens.png</image>
+<link>github | https://github.com/LaxExe/repolens</link>
+<link>live | https://repolens-ten-alpha.vercel.app</link>
