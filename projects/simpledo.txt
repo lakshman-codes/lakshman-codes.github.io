@@ -1,5 +1,5 @@
 <main>simpledo</main>
-<text>Clean, minimal to-do list, habit tracker, and calendar application designed for frictionless task management synced across mobile and desktop.</text>
+<text>Minimalist to-do list, habit tracker, and calendar synced in real time across mobile and desktop.</text>
 <tag>typescript</tag>
 <tag>react</tag>
 <tag>productivity</tag>

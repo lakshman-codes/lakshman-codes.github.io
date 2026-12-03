@@ -1,5 +1,5 @@
 <main>double-entry ledger</main>
-<text>Double-entry banking REST API built with Java 21, Spring Boot 3.3, and PostgreSQL 16. Guarantees exact zero-sum balances across concurrent threads using ascending account row locking, transactional integrity, and idempotency key constraints.</text>
+<text>High-concurrency Java 21 + PostgreSQL banking API guaranteeing zero-sum balances with deterministic row locking, ACID transactions, and idempotency keys.</text>
 <tag>java</tag>
 <tag>spring boot</tag>
 <tag>postgresql</tag>

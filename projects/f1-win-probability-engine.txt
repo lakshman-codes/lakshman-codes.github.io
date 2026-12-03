@@ -1,5 +1,5 @@
 <main>f1 win-probability engine</main>
-<text>Leak-free Formula 1 win-probability engine built with Python, scikit-learn, and LightGBM. Outputs calibrated per-driver win probabilities after qualifying using walk-forward evaluation, Elo ratings, weather features, and a capped RSS news adjustment layer.</text>
+<text>Leak-free Formula 1 race predictor powered by LightGBM, Elo ratings, weather data, and live RSS news to output calibrated post-qualifying win probabilities.</text>
 <tag>python</tag>
 <tag>lightgbm</tag>
 <tag>scikit-learn</tag>

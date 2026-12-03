@@ -1,5 +1,5 @@
 <main>inline auto-correct</main>
-<text>Ultra-lightweight native macOS C++20 system-wide autocorrect and predictive ghost text engine running 100% on-device. Uses OS hooks, SymSpell 243K-bigram lookup, and embedded SmolLM2-135M via llama.cpp with ~15ms latency.</text>
+<text>Native macOS C++20 system-wide autocorrect and ghost-text engine running 100% on-device at ~15ms latency via SymSpell bigrams and local SmolLM2-135M.</text>
 <tag>c++20</tag>
 <tag>macos</tag>
 <tag>llama.cpp</tag>

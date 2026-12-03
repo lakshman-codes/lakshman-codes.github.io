@@ -1,5 +1,5 @@
 <main>pingme</main>
-<text>Lightweight, event-driven notification and reminder system that calls your phone with scheduled tasks to ensure critical reminders are impossible to miss.</text>
+<text>Event-driven Twilio reminder service that literally calls your phone for scheduled tasks so critical deadlines never slip.</text>
 <tag>typescript</tag>
 <tag>node.js</tag>
 <tag>twilio</tag>

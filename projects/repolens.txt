@@ -1,5 +1,5 @@
 <main>repo-lens</main>
-<text>Commit-pinned code Q&A and retrieval engine for public GitHub repositories. Combines tree-sitter AST chunking, pgvector + identifier-split full-text search with Reciprocal Rank Fusion, a read-only agent loop, and code-verified line citations.</text>
+<text>Ask questions about any public GitHub repo and get answers pinned to exact lines of code using hybrid RAG, tree-sitter AST chunking, and a read-only agent.</text>
 <tag>python</tag>
 <tag>rag</tag>
 <tag>llm</tag>

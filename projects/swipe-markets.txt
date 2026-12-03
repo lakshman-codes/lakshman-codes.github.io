@@ -1,5 +1,5 @@
 <main>swipe markets</main>
-<text>A read-only web app for browsing live Polymarket odds, price charts, and related news headlines in a vertical feed. Built with Next.js, TypeScript, Cloud Firestore, and Vercel.</text>
+<text>TikTok-style vertical feed for browsing live Polymarket odds, interactive price charts, and breaking news headlines in real time.</text>
 <tag>next.js</tag>
 <tag>typescript</tag>
 <tag>polymarket</tag>

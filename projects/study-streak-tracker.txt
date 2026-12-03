@@ -1,5 +1,5 @@
 <main>leaflog</main>
-<text>Voice-first daily highlight logger with a monthly contribution wall, living botanical plant garden, and time-lapse study session collections. Speak or write 3–5 highlights a day, rate effort 1–10, and let Gemini auto-categorize entries backed by Firebase and Vercel Blob.</text>
+<text>Voice-first daily journal with an interactive contribution wall, virtual plant garden, and Gemini auto-categorization backed by Firebase.</text>
 <tag>next.js</tag>
 <tag>typescript</tag>
 <tag>gemini</tag>

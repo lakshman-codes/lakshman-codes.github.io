@@ -1,5 +1,5 @@
 <main>highlights</main>
-<text>Social productivity web app built to keep you motivated — log daily wins, keep streaks alive with friends, and track your habits with an algorithm designed around personal growth.</text>
+<text>Social habit and streak tracker where you log daily wins, share progress with friends, and stay consistent with an algorithmic motivation loop.</text>
 <tag>next.js</tag>
 <tag>typescript</tag>
 <tag>supabase</tag>

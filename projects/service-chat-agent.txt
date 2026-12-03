@@ -1,5 +1,5 @@
 <main>company scraper & data formatting agent</main>
-<text>Autonomous company documentation scraper, structured data formatter, and conversational WhatsApp/SMS agent via Twilio that ingests business docs into structured context and automates customer bookings.</text>
+<text>Autonomous web scraper and Twilio WhatsApp/SMS agent that turns company docs into structured context and books customer appointments.</text>
 <tag>python</tag>
 <tag>ai</tag>
 <tag>twilio</tag>
