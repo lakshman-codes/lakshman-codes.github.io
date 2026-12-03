@@ -1,5 +1,5 @@
 <main>highlights</main>
-<text>Social network with algorithms that make your days more meaningful with friends.</text>
+<text>Social network with algorithms that make your days more meaningful with friends, built with Next.js, TypeScript, Supabase, and Prisma.</text>
 <tag>next.js</tag>
 <tag>typescript</tag>
 <tag>supabase</tag>
