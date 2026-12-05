@@ -472,22 +472,22 @@ section[data-display-number]::after {
   flex: none;
   margin: 0 auto;
 }
-.hero-header {
+.hero-split {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: clamp(24px, 4vw, 56px);
 }
-.hero-header-text {
+.hero-text-col {
   min-width: 0;
   flex: 1;
 }
 .hero-avatar-wrap {
   flex-shrink: 0;
-  width: clamp(96px, 12vw, 136px);
-  height: clamp(96px, 12vw, 136px);
+  width: clamp(140px, 18vw, 220px);
+  height: clamp(140px, 18vw, 220px);
   border-radius: 50%;
-  padding: 3px;
+  overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg);
   opacity: 0;
@@ -513,14 +513,14 @@ section[data-display-number]::after {
   object-position: center 20%;
 }
 @media (max-width: 720px) {
-  .hero-header {
+  .hero-split {
     flex-direction: column-reverse;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
   }
   .hero-avatar-wrap {
-    width: 104px;
-    height: 104px;
+    width: 120px;
+    height: 120px;
   }
 }
 .hero-carousel {
