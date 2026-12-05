@@ -594,8 +594,15 @@
     <!-- HERO -->
     <section class="hero" id="hero">
       <div class="content">
-        <h1 class="name" id="hero-name"></h1>
-        <div class="hero-roles" id="hero-roles"></div>
+        <div class="hero-header">
+          <div class="hero-header-text">
+            <h1 class="name" id="hero-name"></h1>
+            <div class="hero-roles" id="hero-roles"></div>
+          </div>
+          <div class="hero-avatar-wrap" id="hero-avatar-wrap">
+            <img class="hero-avatar" src="profile.jpg" alt="Lakshman" />
+          </div>
+        </div>
         <div class="divider"></div>
         <div class="hero-subtitle" id="hero-subtitle">
           <span>computer engineering @ waterloo.</span>
@@ -933,6 +940,7 @@
         /* REVEAL */
         function revealPage() {
           document.getElementById("hero-name").classList.add("visible");
+          document.getElementById("hero-avatar-wrap")?.classList.add("visible");
           document.querySelector(".divider")?.classList.add("visible");
           document.getElementById("hero-roles").classList.add("visible");
           document.getElementById("hero-subtitle").classList.add("visible");
