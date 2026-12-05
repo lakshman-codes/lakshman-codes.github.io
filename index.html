@@ -940,10 +940,6 @@
         /* REVEAL */
         function revealPage() {
           document.getElementById("hero-name").classList.add("visible");
-          document.getElementById("hero-avatar-wrap")?.classList.add("visible");
-          document.querySelector(".divider")?.classList.add("visible");
-          document.getElementById("hero-roles").classList.add("visible");
-          document.getElementById("hero-subtitle").classList.add("visible");
           const heroCarouselEl = document.getElementById("hero-carousel");
           if (heroCarouselEl) {
             if (heroCarouselDisabled) {
@@ -1002,7 +998,11 @@
           await eraseText(nameEl, 0, 34);
           await wait(140);
           await typeText(nameEl, heroFinal, 60);
-          await wait(220);
+          await wait(500);
+          document.getElementById("hero-avatar-wrap")?.classList.add("visible");
+          document.querySelector(".divider")?.classList.add("visible");
+          document.getElementById("hero-roles").classList.add("visible");
+          document.getElementById("hero-subtitle").classList.add("visible");
           loopRoles(rolesEl);
         }
 
