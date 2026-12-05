@@ -1594,6 +1594,25 @@ section[data-display-number]::after {
 }
 
 /* ── FLOATING BOTTOM-RIGHT LINE-DRAWN MINI IPOD PLAYER ── */
+.ipod-avatar-wrap {
+  position: fixed;
+  right: 43px;
+  bottom: 218px;
+  z-index: 460;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: var(--bg);
+}
+.ipod-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
 .ipod-player {
   position: fixed;
   right: 20px;
