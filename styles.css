@@ -507,7 +507,6 @@ section[data-display-number]::after {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
 }
@@ -1594,6 +1593,26 @@ section[data-display-number]::after {
 }
 
 /* ── FLOATING BOTTOM-RIGHT LINE-DRAWN MINI IPOD PLAYER ── */
+.ipod-avatar-wrap {
+  /* absolute (not fixed): sits above the player on first load, scrolls away with the page */
+  position: absolute;
+  right: 51px;
+  bottom: 205px;
+  z-index: 460;
+  width: 56px;
+  height: 56px;
+  border-radius: 25%;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: var(--bg);
+}
+.ipod-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
 .ipod-player {
   position: fixed;
   right: 20px;
@@ -1778,6 +1797,12 @@ section[data-display-number]::after {
 }
 
 @media (max-width: 720px) {
+  .ipod-avatar-wrap {
+    right: 32px;
+    bottom: calc(227px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
   .ipod-player {
     right: 10px;
     bottom: calc(72px + env(safe-area-inset-bottom, 0px));

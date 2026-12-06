@@ -605,9 +605,6 @@
               <span>into hardware, software + optimization, and everything in between.</span>
             </div>
           </div>
-          <div class="hero-avatar-wrap" id="hero-avatar-wrap">
-            <img class="hero-avatar" src="profile.jpg" alt="Lakshman" />
-          </div>
         </div>
       </div>
       <div class="hero-carousel" id="hero-carousel" aria-label="Image archive" style="opacity:0;visibility:hidden;">
@@ -874,6 +871,9 @@
     <button id="clear-btn" type="button"><span>clear canvas</span></button>
 
     <!-- FLOATING BOTTOM-RIGHT LINE-DRAWN IPOD PLAYER -->
+    <div class="ipod-avatar-wrap">
+      <img class="ipod-avatar" src="profile-thumb.jpg" alt="Lakshman" />
+    </div>
     <aside class="ipod-player" id="ipod-player" aria-label="Mini iPod music player">
       <div class="ipod-screen">
         <div class="ipod-status">
@@ -999,7 +999,6 @@
           await wait(140);
           await typeText(nameEl, heroFinal, 60);
           await wait(500);
-          document.getElementById("hero-avatar-wrap")?.classList.add("visible");
           document.querySelector(".divider")?.classList.add("visible");
           document.getElementById("hero-roles").classList.add("visible");
           document.getElementById("hero-subtitle").classList.add("visible");
