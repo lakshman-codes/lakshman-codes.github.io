@@ -1594,25 +1594,6 @@ section[data-display-number]::after {
 }
 
 /* ── FLOATING BOTTOM-RIGHT LINE-DRAWN MINI IPOD PLAYER ── */
-.ipod-avatar-wrap {
-  position: fixed;
-  right: 20px;
-  top: 20px;
-  z-index: 460;
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(128, 128, 128, 0.22);
-  background: var(--bg);
-}
-.ipod-avatar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
 .ipod-player {
   position: fixed;
   right: 20px;
@@ -1797,12 +1778,6 @@ section[data-display-number]::after {
 }
 
 @media (max-width: 720px) {
-  .ipod-avatar-wrap {
-    right: 10px;
-    top: calc(12px + env(safe-area-inset-top, 0px));
-    width: 88px;
-    height: 88px;
-  }
   .ipod-player {
     right: 10px;
     bottom: calc(72px + env(safe-area-inset-bottom, 0px));
