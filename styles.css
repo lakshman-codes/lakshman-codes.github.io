@@ -1231,15 +1231,19 @@ section[data-display-number]::after {
 .experience-empty.show {
   display: block;
 }
+/* mirrors .experience-note: small sans label on top, mono text below */
 .experience-also {
-  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.8;
+  font-size: 0.76rem;
+  line-height: 1.7;
   color: var(--c4);
 }
 .experience-also .experience-panel-label {
-  margin-right: 8px;
+  font-family: var(--font-sans);
 }
 .experience-rail::-webkit-scrollbar {
   width: 8px;
