@@ -482,28 +482,31 @@ section[data-display-number]::after {
   min-width: 0;
   flex: 1;
 }
-/* text-art portrait: a faded background layer of the hero, outside the text layout */
-.hero-ascii {
+/* text-art portrait (pre-rendered image): faded background layer of the hero.
+   Height follows the smaller of viewport height and width, so it fits short,
+   tall, small and large screens without crowding the hero text. */
+.hero-portrait {
   position: absolute;
   right: 3vw;
   bottom: 0;
   z-index: 0;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.42vw;
-  line-height: 1.2;
-  letter-spacing: 0;
-  color: var(--c4);
-  white-space: pre;
+  height: min(80vh, 40vw);
+  width: auto;
+  max-width: none;
   pointer-events: none;
   user-select: none;
   opacity: 0;
 }
-.hero-ascii.visible {
-  animation: heroAsciiIn 1.2s ease 0.4s forwards;
+.hero-portrait.visible {
+  animation: heroPortraitIn 1.2s ease 0.4s forwards;
 }
-@keyframes heroAsciiIn {
-  to { opacity: 0.65; }
+@keyframes heroPortraitIn {
+  to { opacity: 0.7; }
+}
+@media (max-width: 1100px) {
+  .hero-portrait {
+    height: min(70vh, 34vw);
+  }
 }
 .hero-avatar-wrap {
   flex-shrink: 0;
@@ -543,14 +546,15 @@ section[data-display-number]::after {
     width: 120px;
     height: 120px;
   }
-  .hero-ascii {
+  .hero-portrait {
     right: auto;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 0.95vw;
+    width: min(100vw, 520px);
+    height: auto;
   }
-  @keyframes heroAsciiIn {
-    to { opacity: 0.3; }
+  @keyframes heroPortraitIn {
+    to { opacity: 0.32; }
   }
 }
 .hero-carousel {
