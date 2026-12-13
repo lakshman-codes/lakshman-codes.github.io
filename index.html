@@ -1331,11 +1331,12 @@
             title: getTags(source, "main")[0] || filename.replace(/\.txt$/i, ""),
             text: getTags(source, "text")[0] || "",
             preview: normalizeText(getTags(source, "text")[0] || ""),
+            bullets: (getTags(source, "text")[0] || "").split("\n").map((l) => l.trim()).filter((l) => l.startsWith("- ")).map((l) => l.slice(2).trim()),
             links: getTags(source, "link").map(parseLinkValue),
           };
         }
         function buildThoughtCard(entry, index) {
-          return `<article class="about-card"><div class="about-card-inner"><div><span class="about-card-num">${String(index + 1).padStart(2, "0")}</span><h3 class="about-card-title">${escapeHTML(entry.title)}</h3></div><div class="about-card-body"><p class="about-card-preview">${escapeHTML(entry.preview)}</p>${
+          return `<article class="about-card"><div class="about-card-inner"><div><span class="about-card-num">${String(index + 1).padStart(2, "0")}</span><h3 class="about-card-title">${escapeHTML(entry.title)}</h3></div><div class="about-card-body">${entry.bullets.length ? `<ul class="about-card-bullets">${entry.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}</ul>` : `<p class="about-card-preview">${escapeHTML(entry.preview)}</p>`}${
             entry.links.length ? `<div class="about-card-links">${entry.links.map((l) => `<a class="about-link-btn" href="${escapeHTML(l.href)}" target="_blank" rel="noopener"><span>${escapeHTML(l.label)}</span></a>`).join("")}</div>` : ""
           }</div></div></article>`;
         }
