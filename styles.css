@@ -482,22 +482,28 @@ section[data-display-number]::after {
   min-width: 0;
   flex: 1;
 }
-/* text-art portrait beside the hero text */
+/* text-art portrait: a faded background layer of the hero, outside the text layout */
 .hero-ascii {
-  flex-shrink: 0;
+  position: absolute;
+  right: 3vw;
+  bottom: 0;
+  z-index: 0;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(4px, 0.7vw, 8.6px);
-  line-height: 1.12;
+  font-size: 0.42vw;
+  line-height: 1.2;
   letter-spacing: 0;
   color: var(--c4);
   white-space: pre;
+  pointer-events: none;
   user-select: none;
   opacity: 0;
-  transition: color 0.55s ease;
 }
 .hero-ascii.visible {
-  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+  animation: heroAsciiIn 1.2s ease 0.4s forwards;
+}
+@keyframes heroAsciiIn {
+  to { opacity: 0.65; }
 }
 .hero-avatar-wrap {
   flex-shrink: 0;
@@ -538,7 +544,13 @@ section[data-display-number]::after {
     height: 120px;
   }
   .hero-ascii {
-    font-size: 3.6px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.95vw;
+  }
+  @keyframes heroAsciiIn {
+    to { opacity: 0.3; }
   }
 }
 .hero-carousel {
@@ -1641,24 +1653,6 @@ section[data-display-number]::after {
 }
 
 /* ── FLOATING BOTTOM-RIGHT LINE-DRAWN MINI IPOD PLAYER ── */
-.ipod-avatar-wrap {
-  /* absolute (not fixed): top-right corner of the page, scrolls away with it */
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  z-index: 460;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.ipod-avatar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
 .ipod-player {
   position: fixed;
   right: 20px;
@@ -1843,12 +1837,6 @@ section[data-display-number]::after {
 }
 
 @media (max-width: 720px) {
-  .ipod-avatar-wrap {
-    right: 10px;
-    top: calc(66px + env(safe-area-inset-top, 0px)); /* just below the fixed mobile top bar */
-    width: 44px;
-    height: 44px;
-  }
   .ipod-player {
     right: 10px;
     bottom: calc(72px + env(safe-area-inset-bottom, 0px));
