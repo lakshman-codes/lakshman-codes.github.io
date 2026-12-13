@@ -1231,6 +1231,16 @@ section[data-display-number]::after {
 .experience-empty.show {
   display: block;
 }
+.experience-also {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.8;
+  color: var(--c4);
+}
+.experience-also .experience-panel-label {
+  margin-right: 8px;
+}
 .experience-rail::-webkit-scrollbar {
   width: 8px;
 }
