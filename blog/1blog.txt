@@ -1,8 +1,7 @@
 <main>amazing and simple ui</main>
 <text>
-- i notice when something looks simple on purpose
-- it's the small stuff: spacing, speed, where your eyes go
-- lately more curious about why design changes what people remember
+- into clean, simple ui
+- care about spacing, speed, and layout
 </text>
 <link>The Role of Visual Complexity in User Experience | https://www.nngroup.com/articles/visual-complexity/</link>
 <link>Google UX Research on Visual Design | https://research.google/pubs/pub45542/</link>

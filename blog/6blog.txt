@@ -1,8 +1,7 @@
 <main>science advances /newsletters</main>
 <text>
-- read science + healthcare newsletters
-- new treatments, biotech, small breakthroughs
-- don't go super deep, just cool to see how fast it moves
+- read science and healthcare newsletters
+- mostly new treatments and biotech
 </text>
 <link>Nature Briefing | https://www.nature.com/briefing</link>
 <link>STAT News | https://www.statnews.com/</link>

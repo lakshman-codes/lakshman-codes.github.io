@@ -1,8 +1,7 @@
 <main>i like getting lost on reddit ¯\_(ツ)_/¯ </main>
 <text>
-- spend way too much time on reddit
-- people sharing what actually happened, not the polished version
-- you find stuff there you won't see anywhere else
+- spend a lot of time on reddit
+- mostly r/entrepreneur and hacker news
 </text>
 <link>Reddit Entrepreneur | https://www.reddit.com/r/Entrepreneur/</link>
 <link>Hacker News | https://news.ycombinator.com/</link>

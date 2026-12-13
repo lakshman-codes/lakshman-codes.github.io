@@ -1,8 +1,7 @@
 <main>tech news and updates i keep up with</main>
 <text>
-- check a few sites, nothing super structured
-- mostly launches, funding, new tools
-- not trying to know everything, just stay in the loop
+- read techcrunch, the verge, and product hunt
+- mostly product launches, funding, and new tools
 </text>
 <link>TechCrunch | https://techcrunch.com/category/startups/</link>
 <link>The Verge | https://www.theverge.com/tech</link>

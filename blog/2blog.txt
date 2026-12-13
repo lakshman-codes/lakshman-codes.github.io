@@ -1,9 +1,7 @@
 <main>startups and building something</main>
 <text>
-- want to build my own thing someday
-- doesn't have to be huge, just something people actually use
-- down to try random ideas. most die, some stick
-- like being around people who are building too
+- want to build my own startup someday
+- like working on random ideas
 </text>
 <link>Make Something People Want | http://www.paulgraham.com/msp.html</link>
 <link>Startups | https://www.ycombinator.com/library/8g-how-to-get-startup-ideas</link>

@@ -1,9 +1,7 @@
 <main>professional sidequest starter</main>
 <text>
-- start a lot of small things on the side
-- usually just to test an idea
-- don't wait for it to be perfect
-- most stay small and that's kind of the point
+- always starting side projects
+- most are small ideas i want to test
 </text>
 <link>Y Combinator MVP Guide | https://www.ycombinator.com/library/2u-how-to-build-an-mvp</link>
 <link>Build in Public | https://li.substack.com/p/build-in-public</link>
