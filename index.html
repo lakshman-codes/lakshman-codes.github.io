@@ -593,7 +593,7 @@
 
     <!-- HERO -->
     <section class="hero" id="hero">
-      <img class="hero-portrait" id="hero-portrait" src="hero-portrait.webp?v=2" alt="" aria-hidden="true" decoding="async" />
+      <img class="hero-portrait" id="hero-portrait" src="hero-portrait.webp?v=3" alt="" aria-hidden="true" decoding="async" />
       <div class="content">
         <div class="hero-split">
           <div class="hero-text-col">
@@ -2025,6 +2025,29 @@
           }
           render();
           requestAnimationFrame(loop);
+
+          /* Autoplay on landing. Browsers keep audio suspended until the
+             visitor's first click / tap / key press, so try right away and
+             otherwise start on that first interaction. */
+          (function autoplayOnLanding() {
+            const GESTURES = ["pointerdown", "keydown", "touchstart"];
+            let done = false;
+            function finish() {
+              done = true;
+              GESTURES.forEach((t) => window.removeEventListener(t, onGesture, true));
+            }
+            function onGesture(e) {
+              if (done) return;
+              finish();
+              // a click on the player itself is the visitor choosing play/pause
+              if (e.target && e.target.closest && e.target.closest("#ipod-player")) return;
+              if (!playing) start();
+            }
+            GESTURES.forEach((t) => window.addEventListener(t, onGesture, true));
+            const c = getCtx();
+            if (c && c.state === "running") { finish(); start(); return; }
+            if (c) c.resume().then(() => { if (!done && c.state === "running") { finish(); if (!playing) start(); } }).catch(() => {});
+          })();
         })();
 
         /* ── SUBTLE TACTILE UI CLICK & HOVER SOUNDS ── */
